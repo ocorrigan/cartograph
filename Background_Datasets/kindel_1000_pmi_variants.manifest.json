@@ -1,0 +1,72 @@
+{
+  "base_file": "kindel_1000_pmi.csv",
+  "base_method": "c30_lowest",
+  "base_sha256": "e1305c85c172953316a2f060760918dfcdb438dbdb0067bb7ab670a5ee2574bb",
+  "force_fields_by_num_confs": {
+    "10": {
+      "MMFF94": 1000
+    },
+    "30": {
+      "MMFF94": 1000
+    }
+  },
+  "generated_utc": "2026-10-27T11:27:56.765459Z",
+  "generator": "precompute_datasets.py",
+  "input_file": "kindel_1500.csv",
+  "input_sha256": "92d0ef7effe6426299b366088d385ecb710b84d0ccb5fe2eba46d9730c3a7f10",
+  "limit": null,
+  "mode": "pmi-variants",
+  "numpy_version": "2.2.6",
+  "outputs": {
+    "kindel_1000_pmi_c10_lowest.csv": "31ddee0d7eccf0a07b21267e150680abdf2a5abfbc26c55c1e3ea0afb53b9338",
+    "kindel_1000_pmi_c10_mean.csv": "339302aa0187c0c1dafd5a48b874ff8f6780fd18e62234dea036b15dbbd5cc64",
+    "kindel_1000_pmi_c30_mean.csv": "9cdec263acb2e8858a0bf3a5686c4787d211c8159f2cdb67d02d76f6516e5026"
+  },
+  "pmi_minimise_max_iters": 500,
+  "pmi_seed": 42,
+  "pmi_statuses_by_num_confs": {
+    "10": {
+      "not_converged": 1,
+      "ok": 999
+    },
+    "30": {
+      "ok": 1000
+    }
+  },
+  "python_version": "3.10.20",
+  "rdkit_version": "2025.09.6",
+  "reproducibility_gate": {
+    "aggregate": "lowest",
+    "compared_rows": 1000,
+    "decimals": 4,
+    "first_mismatches": [],
+    "method": "c30_lowest",
+    "mismatched_rows": 0,
+    "num_confs": 30,
+    "passed": true
+  },
+  "rows": 1000,
+  "standardisation_policy_fingerprint": "d2715499389f251b",
+  "standardisation_policy_version": 1,
+  "variants": {
+    "c10_lowest": {
+      "aggregate": "lowest",
+      "failed_rows": 0,
+      "file": "kindel_1000_pmi_c10_lowest.csv",
+      "num_confs": 10
+    },
+    "c10_mean": {
+      "aggregate": "mean",
+      "failed_rows": 0,
+      "file": "kindel_1000_pmi_c10_mean.csv",
+      "num_confs": 10
+    },
+    "c30_mean": {
+      "aggregate": "mean",
+      "failed_rows": 0,
+      "file": "kindel_1000_pmi_c30_mean.csv",
+      "num_confs": 30
+    }
+  },
+  "wall_seconds": 1843.5
+}

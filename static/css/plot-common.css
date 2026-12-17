@@ -1,0 +1,55 @@
+/* plot-common.css: rules shared by the two plot pages only.
+   Loaded by pmi.html and umap.html, after tool-common.css and before the
+   page's own stylesheet. A selector lives either wholly here or wholly in
+   each page's stylesheet. */
+
+input[type="text"].full-width {
+    width: 100%;
+    padding: 6px 8px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 12px;
+    margin-bottom: 6px;
+    display: block;
+}
+
+#status {
+    font-size: 11px;
+    color: #666;
+    margin-top: 4px;
+    min-height: 16px;
+}
+
+/* Page markup: fixed styles for elements in the plot pages' HTML, which
+   those elements once carried as style="" attributes. */
+
+.cycle-mol-list {
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.apply-settings-btn { margin-top: 10px; }
+
+/* The click panel's border, in the page's accent. Its style attribute keeps
+   only display:none;, which plot-click.js toggles. */
+#click-action-panel { border: 2px solid var(--accent); }
+
+/* The click panel's Copy SMILES button (built by plot-click.js), which
+   sits closer to the button below it than .btn's usual spacing. */
+.click-copy-btn { margin-bottom: 4px; }
+
+/* The click panel's page-specific rows (plot-click.js's extraInfo hook):
+   PMI's corner distances and conformer SD. Empty, and so invisible, on UMAP. */
+.click-extra-info { font-size: 12px; margin-bottom: 6px; }
+.click-extra-info:empty { display: none; }
+.click-metric-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    line-height: 1.5;
+}
+.click-metric-note {
+    font-size: 11px;
+    color: #666;
+    margin-bottom: 4px;
+}

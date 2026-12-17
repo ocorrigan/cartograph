@@ -1,0 +1,71 @@
+{
+  "base_file": "zinc22_1000_pmi.csv",
+  "base_method": "c30_lowest",
+  "base_sha256": "b7c05b98af0c1179a70940504dcb659f2fcf45ff36ad27b3e4f1bde834cb73b2",
+  "force_fields_by_num_confs": {
+    "10": {
+      "MMFF94": 1000
+    },
+    "30": {
+      "MMFF94": 1000
+    }
+  },
+  "generated_utc": "2026-10-27T12:05:04.694379Z",
+  "generator": "precompute_datasets.py",
+  "input_file": "zinc22_1500.csv",
+  "input_sha256": "2c00ea398b443430a44e88c6ed47fc4d804a7a738b6921392f4b819107c21fd4",
+  "limit": null,
+  "mode": "pmi-variants",
+  "numpy_version": "2.2.6",
+  "outputs": {
+    "zinc22_1000_pmi_c10_lowest.csv": "8571747bf7115d4d905fb52362a5bfb140e8a898825c18db1376523c7292fe6e",
+    "zinc22_1000_pmi_c10_mean.csv": "6362ba1a04979cf11884164cc87af0a8bc38bce0ffe361e54bb8f2191cba8a11",
+    "zinc22_1000_pmi_c30_mean.csv": "c5fa754afa861f251056baafc34e03710fbad947c3f2f390877b9a62ffc794ea"
+  },
+  "pmi_minimise_max_iters": 500,
+  "pmi_seed": 42,
+  "pmi_statuses_by_num_confs": {
+    "10": {
+      "ok": 1000
+    },
+    "30": {
+      "ok": 1000
+    }
+  },
+  "python_version": "3.10.20",
+  "rdkit_version": "2025.09.6",
+  "reproducibility_gate": {
+    "aggregate": "lowest",
+    "compared_rows": 1000,
+    "decimals": 4,
+    "first_mismatches": [],
+    "method": "c30_lowest",
+    "mismatched_rows": 0,
+    "num_confs": 30,
+    "passed": true
+  },
+  "rows": 1000,
+  "standardisation_policy_fingerprint": "d2715499389f251b",
+  "standardisation_policy_version": 1,
+  "variants": {
+    "c10_lowest": {
+      "aggregate": "lowest",
+      "failed_rows": 0,
+      "file": "zinc22_1000_pmi_c10_lowest.csv",
+      "num_confs": 10
+    },
+    "c10_mean": {
+      "aggregate": "mean",
+      "failed_rows": 0,
+      "file": "zinc22_1000_pmi_c10_mean.csv",
+      "num_confs": 10
+    },
+    "c30_mean": {
+      "aggregate": "mean",
+      "failed_rows": 0,
+      "file": "zinc22_1000_pmi_c30_mean.csv",
+      "num_confs": 30
+    }
+  },
+  "wall_seconds": 1457.2
+}

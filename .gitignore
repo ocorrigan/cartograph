@@ -1,0 +1,62 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+env/
+del_tools/
+deltools/
+
+# OS / editor
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Manuscript & references — not part of the software, PDFs are third-party copyright
+*.docx
+*.pdf
+
+# Logs / scratch
+*.log
+
+# The hosted deployment's settings, including the password hash.
+# deploy/env.example is the template.
+deploy/.env
+
+# Generated state, not data. The fragment validation cache is rebuilt on
+# demand from the CSVs in *_libraries/ and is keyed on a content hash plus
+# the RDKit and validation-policy versions, so an entry built elsewhere is
+# not portable. Deleting the directory is always safe.
+# To prebuild it for a release image, see 'Fragment cache' in the README.
+fragment_cache/
+
+# Oversized generated/raw data — above GitHub's 100 MB per-file hard limit.
+# Regenerate with the scripts alongside them; not needed to run the app.
+Background_Datasets/Downloaded/build_background_sets_report.csv
+Background_Datasets/Sampling/nci_open_download.sdf.gz
+Sorting_Building_Blocks/Building_Blocks/classification_report.csv
+Sorting_Building_Blocks/carbonyl_fragment_report.csv
+
+# Third-party supplier catalogue, above GitHub's 100 MB per-file limit — kept
+# on disk, not in git. How to download it is in the README, "Data provenance".
+Sorting_Building_Blocks/molport_building_blocks.csv
+
+# Tool caches and unused local files.
+.pytest_cache/
+static/smiles-drawer.min.js
+
+# Not needed to run the app — kept local; see README "Data provenance".
+# Raw source downloads; the build script and its manifests stay tracked.
+Background_Datasets/Downloaded/*.csv
+# Intermediate samples; the sampling scripts stay tracked.
+Background_Datasets/Sampling/*.csv
+# The MolPort catalogue split by class — cannot be redistributed. The
+# classification manifest in the same folder stays tracked.
+Sorting_Building_Blocks/Building_Blocks/*.csv
+# Pre-cap library originals carrying MolPort IDs; the app never loads them.
+Fragment_Libraries/*/_full_size_originals/
+# Per-library build counts from fragment_building_blocks.py; the loader skips it.
+Fragment_Libraries/*/_manifest.csv
+# Dev runners. run-full.ps1 is the documented full-profile launcher and stays.
+run-*.ps1
+!run-full.ps1

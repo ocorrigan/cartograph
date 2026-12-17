@@ -1,0 +1,57 @@
+/*
+ * collapsible-card.css: settings cards that fold to a single row, built on
+ * native <details>/<summary>. Native elements need no JS state, are keyboard
+ * accessible out of the box, and carry no inline handlers, so they sit
+ * comfortably inside the pages' CSP.
+ *
+ * Markup: <details class="card"><summary>Title</summary>…</details>. The
+ * .card class supplies the box. The summary's font, size and accent colour
+ * come from each page's own `.card h3, .card > summary` rule, so the three
+ * page accents are never hard-coded here; this file only adds what is
+ * specific to a collapsible header.
+ */
+
+details.card > summary {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    list-style: none;
+}
+
+details.card > summary::-webkit-details-marker {
+    display: none;
+}
+
+/* Right-aligned chevron: ▸ closed, ▾ open. */
+details.card > summary::after {
+    content: "\25B8";
+    margin-left: auto;
+    font-size: 12px;
+    line-height: 1;
+}
+
+details.card[open] > summary::after {
+    content: "\25BE";
+}
+
+/* A closed card is one compact row: no rule under the title. */
+details.card:not([open]) > summary {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+details.card > summary:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+    border-radius: 2px;
+}
+
+/* The current setting, shown beside the title so a non-default choice stays
+   visible while the card is closed. */
+summary .card-summary-value {
+    font-size: 11px;
+    font-weight: normal;
+    color: #888;
+}

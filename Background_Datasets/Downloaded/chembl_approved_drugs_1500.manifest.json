@@ -1,0 +1,70 @@
+{
+  "counts": {
+    "eligible": 1583,
+    "passed_element_selection": 2082,
+    "passed_min_heavy_atoms": 2082,
+    "passed_mw": 2082,
+    "passed_pmi_guard": 2081,
+    "passed_smiles_length": 2081,
+    "pre_substituted": 0,
+    "rows_read": 2082,
+    "selected": 1500,
+    "standardised_ok": 2082,
+    "unique": 1583
+  },
+  "dry_run": false,
+  "duplicates_removed": 498,
+  "enantiomer_collisions": 5,
+  "generated_utc": "2026-09-08T07:17:50.849428Z",
+  "generator": "build_background_sets.py",
+  "input_file": "chembl_approved_drugs.csv",
+  "input_sha256": "6bec6d6135853e3fc30acc8e6fcf650342ee5382bb40122dc85ef978afd7296b",
+  "max_pmi_heavy_atoms": 80,
+  "max_pmi_rot_bonds": 20,
+  "mmff_unparameterisable_selected": 0,
+  "output_file": "chembl_approved_drugs_1500.csv",
+  "output_sha256": "99f33b3dd6002087590f14026e7351f9fad66b7f08c603e94587b795571e2be2",
+  "pre_substitutions": [],
+  "pre_substitutions_applied": 0,
+  "python_version": "3.10.20",
+  "rdkit_version": "2025.09.6",
+  "rejections": {
+    "selection": {
+      "element_not_selected": 0,
+      "mw_over_limit": 0,
+      "pmi_guard": 1,
+      "smiles_too_long": 0,
+      "too_small": 0
+    },
+    "standardisation": {
+      "disallowed_element": 0,
+      "dummy_atom": 0,
+      "empty_after_stripping": 0,
+      "invalid_valence": 0,
+      "unparseable": 0
+    }
+  },
+  "requested_n": 1500,
+  "seed": 42,
+  "selection_method": "seeded uniform sample without replacement from the sorted deduplicated eligible pool",
+  "selection_policy": {
+    "DEDUPLICATE_ENANTIOMERS": false,
+    "MAX_MW": 600.0,
+    "MAX_SMILES_LEN": 2000,
+    "MIN_HEAVY_ATOMS": 6,
+    "SELECTION_ELEMENTS": null
+  },
+  "selection_policy_version": 1,
+  "short_of_requested_n": false,
+  "standardisation_policy_fingerprint": "d2715499389f251b",
+  "standardisation_policy_version": 1,
+  "warnings": {
+    "charge_neutralised": 1,
+    "isotopes_stripped": 16,
+    "largest_fragment_selected": 106,
+    "metal_disconnected": 0,
+    "normalised": 0,
+    "salt_stripped": 428,
+    "tautomer_canonicalised": 0
+  }
+}

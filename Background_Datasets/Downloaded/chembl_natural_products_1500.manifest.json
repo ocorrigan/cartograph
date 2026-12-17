@@ -1,0 +1,70 @@
+{
+  "counts": {
+    "eligible": 81878,
+    "passed_element_selection": 93818,
+    "passed_min_heavy_atoms": 82345,
+    "passed_mw": 82602,
+    "passed_pmi_guard": 81878,
+    "passed_smiles_length": 81878,
+    "pre_substituted": 0,
+    "rows_read": 93924,
+    "selected": 1500,
+    "standardised_ok": 93818,
+    "unique": 81878
+  },
+  "dry_run": false,
+  "duplicates_removed": 0,
+  "enantiomer_collisions": 2210,
+  "generated_utc": "2026-09-08T07:20:19.169601Z",
+  "generator": "build_background_sets.py",
+  "input_file": "chembl_natural_products.csv",
+  "input_sha256": "75a712cfec052a2bfc22d3ba4c807b4ac029e76d191d8981e04cf951d5544b8b",
+  "max_pmi_heavy_atoms": 80,
+  "max_pmi_rot_bonds": 20,
+  "mmff_unparameterisable_selected": 0,
+  "output_file": "chembl_natural_products_1500.csv",
+  "output_sha256": "bd473f9dfb0a16e8f40466271dbaad80257e7683a4acfb09f3edf1cf865f631a",
+  "pre_substitutions": [],
+  "pre_substitutions_applied": 0,
+  "python_version": "3.10.20",
+  "rdkit_version": "2025.09.6",
+  "rejections": {
+    "selection": {
+      "element_not_selected": 0,
+      "mw_over_limit": 11216,
+      "pmi_guard": 467,
+      "smiles_too_long": 0,
+      "too_small": 257
+    },
+    "standardisation": {
+      "disallowed_element": 106,
+      "dummy_atom": 0,
+      "empty_after_stripping": 0,
+      "invalid_valence": 0,
+      "unparseable": 0
+    }
+  },
+  "requested_n": 1500,
+  "seed": 42,
+  "selection_method": "seeded uniform sample without replacement from the sorted deduplicated eligible pool",
+  "selection_policy": {
+    "DEDUPLICATE_ENANTIOMERS": false,
+    "MAX_MW": 600.0,
+    "MAX_SMILES_LEN": 2000,
+    "MIN_HEAVY_ATOMS": 6,
+    "SELECTION_ELEMENTS": null
+  },
+  "selection_policy_version": 1,
+  "short_of_requested_n": false,
+  "standardisation_policy_fingerprint": "d2715499389f251b",
+  "standardisation_policy_version": 1,
+  "warnings": {
+    "charge_neutralised": 50,
+    "isotopes_stripped": 0,
+    "largest_fragment_selected": 0,
+    "metal_disconnected": 0,
+    "normalised": 50,
+    "salt_stripped": 0,
+    "tautomer_canonicalised": 0
+  }
+}

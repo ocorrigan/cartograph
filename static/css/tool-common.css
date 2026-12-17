@@ -1,0 +1,687 @@
+/* tool-common.css: rules shared by the three tool pages, byte for byte
+   the same on each, with no page-specific values. The exception is the
+   "Page colours" section at the end, whose rules take their colours from
+   custom properties that each page sets in :root in its own stylesheet.
+   Loaded by pmi.html, umap.html and properties.html, after base.css and
+   before plot-common.css (where loaded) and the page's own stylesheet.
+   A selector lives either wholly here or wholly in each page's stylesheet. */
+
+body { font-family: Arial, sans-serif; background: #f0f2f5; }
+
+.nav-btn {
+    background: rgba(255,255,255,0.2);
+    color: white;
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 6px;
+    padding: 8px 16px;
+    font-size: 12px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.2s;
+}
+
+.nav-btn:hover {
+    background: rgba(255,255,255,0.3);
+}
+
+.container {
+    display: flex;
+    gap: 16px;
+    padding: 16px;
+    height: calc(100vh - 56px);
+}
+
+.left-panel {
+    width: 350px;
+    min-width: 350px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.card {
+    background: white;
+    border-radius: 8px;
+    padding: 14px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+}
+
+.form-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    gap: 8px;
+}
+
+.form-row label {
+    font-size: 12px;
+    color: #555;
+    min-width: 90px;
+}
+
+.form-row input[type="text"],
+.form-row input[type="number"],
+.form-row select {
+    flex: 1;
+    padding: 4px 6px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 12px;
+}
+
+/* A select sizes itself to its longest option, and a flex item will not
+   shrink below that (min-width: auto), so a long dataset name pushed the
+   dropdown past its card. min-width: 0 lets it shrink to the row; the
+   selected text is then cut off inside the box, and the arrow stays visible. */
+.form-row select {
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+.form-row input[type="color"] {
+    width: 36px;
+    height: 26px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    cursor: pointer;
+    padding: 1px;
+}
+
+.form-row input[type="range"] { flex: 1; }
+
+.form-row .range-val {
+    font-size: 11px;
+    color: #888;
+    min-width: 30px;
+    text-align: right;
+}
+
+.form-row input[type="checkbox"] {
+    width: 15px;
+    height: 15px;
+}
+
+.btn {
+    width: 100%;
+    padding: 8px;
+    border: none;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    font-family: Arial, sans-serif;
+    margin-bottom: 6px;
+}
+
+.btn:hover { opacity: 0.85; }
+
+.btn-success { background: #27ae60; color: white; }
+.btn-danger  { background: #e74c3c; color: white; }
+.btn-warning { background: #f39c12; color: white; }
+.btn-info    { background: #2980b9; color: white; }
+
+.mol-item {
+    display: flex;
+    align-items: center;
+    padding: 5px 6px;
+    background: #f8f9fa;
+    border-radius: 4px;
+    margin-bottom: 4px;
+    font-size: 11px;
+}
+
+.mol-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    margin-right: 6px;
+    flex-shrink: 0;
+}
+
+.mol-name { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.mol-remove {
+    background: none;
+    border: none;
+    color: #e74c3c;
+    cursor: pointer;
+    font-size: 13px;
+    padding: 0 3px;
+}
+
+.status-ok    { color: #27ae60; }
+.status-error { color: #e74c3c; }
+
+.sep {
+    border: none;
+    border-top: 1px solid #eee;
+    margin: 8px 0;
+}
+
+/* Ketcher modal */
+#ketcher-modal {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.5);
+    z-index: 3000;
+    justify-content: center;
+    align-items: center;
+}
+
+.ketcher-container {
+    background: white;
+    border-radius: 8px;
+    padding: 16px;
+    width: 900px;
+    height: 620px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.ketcher-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#ketcher-frame {
+    flex: 1;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+.ketcher-footer {
+    display: flex;
+    gap: 8px;
+}
+
+.ketcher-footer .btn {
+    margin-bottom: 0;
+}
+
+/* Confirmation modal */
+#confirm-modal {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.5);
+    z-index: 2000;
+    justify-content: center;
+    align-items: center;
+}
+
+.confirm-container {
+    background: white;
+    border-radius: 8px;
+    padding: 24px;
+    width: 400px;
+    text-align: center;
+}
+
+.confirm-container p {
+    font-size: 13px;
+    color: #666;
+    margin-bottom: 20px;
+}
+
+.confirm-buttons {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}
+
+.confirm-buttons .btn {
+    width: auto;
+    padding: 8px 24px;
+    margin-bottom: 0;
+}
+
+/* Rendered as inline-flex, not inline: an inline box breaks between
+   words (splitting a two-word library name across two rows) and its
+   vertical padding does not add to line height, so pills on the second
+   row painted over the row above. */
+.lib-tag {
+    display: inline-flex;
+    align-items: center;
+    white-space: nowrap;
+    line-height: 1.4;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    cursor: pointer;
+    border: 1px solid #ddd;
+    background: white;
+    color: #555;
+    transition: all 0.15s;
+    user-select: none;
+    margin: 0 4px 4px 0;
+}
+
+/* Building block group tags */
+.bb-group-tag {
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 11px;
+    cursor: pointer;
+    border: 1px solid #ddd;
+    background: white;
+    color: #555;
+    transition: all 0.15s;
+    user-select: none;
+    margin: 2px;
+    display: inline-block;
+}
+
+.bb-group-tag:hover {
+    border-color: #2980b9;
+    background: #EBF5FB;
+}
+
+.bb-group-tag.selected {
+    background: #2980b9;
+    color: white;
+    border-color: #2980b9;
+}
+
+/* Building block mode tags */
+.bb-mode-tag {
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 11px;
+    cursor: pointer;
+    border: 1px solid #ddd;
+    background: white;
+    transition: all 0.15s;
+    user-select: none;
+    margin-bottom: 6px;
+    text-align: left;
+}
+
+.bb-mode-tag .mode-name {
+    font-weight: bold;
+    display: block;
+    margin-bottom: 2px;
+}
+
+.bb-mode-tag .mode-desc {
+    font-size: 10px;
+    opacity: 0.8;
+    display: block;
+}
+
+.bb-mode-tag .mode-count {
+    font-size: 10px;
+    opacity: 0.7;
+    margin-left: 4px;
+}
+
+.guidance-box {
+    background: #FFF3CD;
+    border: 1px solid #FFC107;
+    border-radius: 6px;
+    padding: 8px 10px;
+    font-size: 11px;
+    color: #856404;
+    margin-top: 6px;
+    display: none;
+}
+
+.guidance-box.visible {
+    display: block;
+}
+
+/* Enumeration modal */
+#enum-modal {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.5);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+}
+
+.enum-container {
+    background: white;
+    border-radius: 8px;
+    padding: 20px;
+    width: 800px;
+    max-height: 90vh;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.enum-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.r-group-section {
+    background: #f8f9fa;
+    border-radius: 6px;
+    padding: 12px;
+    margin-bottom: 8px;
+}
+
+.r-group-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.r-group-header input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+}
+
+.r-group-header select {
+    flex: 1;
+    font-size: 11px;
+    padding: 4px 8px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    background: white;
+    cursor: pointer;
+}
+
+.r-group-count {
+    font-size: 11px;
+    color: #888;
+    margin-left: auto;
+}
+
+.r-group-content {
+    margin-left: 24px;
+}
+
+.bb-groups-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-bottom: 8px;
+}
+
+.bb-groups-intro {
+    font-size: 11px;
+    color: #666;
+    margin-bottom: 4px;
+    width: 100%;
+}
+
+.bb-modes-container {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.loading-text {
+    font-size: 11px;
+    color: #888;
+    text-align: center;
+    padding: 8px;
+}
+
+.loading-text.loading-error {
+    color: #e74c3c;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Page markup: fixed styles for elements in the tool pages' HTML, which
+   those elements once carried as style="" attributes. Elements whose
+   inline style is written by JS keep their attributes. */
+
+.cycle-tab-row {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 10px;
+}
+
+.add-smiles-row {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-bottom: 6px;
+}
+
+.smiles-entry-input {
+    flex: 1;
+    min-width: 0;
+    padding: 6px 8px;
+    font-size: 12px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+
+.add-smiles-btn {
+    margin: 0;
+    padding: 0;
+    width: 28px;
+    height: 28px;
+    flex: none;
+    font-size: 16px;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hidden-file-input { display: none; }
+
+.stacked-btn { margin-top: 6px; }
+
+.modal-close-btn {
+    width: auto;
+    padding: 6px 12px;
+    margin: 0;
+}
+
+.row-fill { flex: 1; }
+
+/* A segmented choice of lib-tag pills: the PMI page's conformer settings,
+   the UMAP page's layout, and the shared enumeration modal's Sampling row
+   (which properties, without plot-common.css, needs too). */
+.param-mode-row {
+    display: flex;
+    gap: 6px;
+}
+
+/* The enumeration modal's Sampling row and its seed input */
+.enum-sampling { margin-top: 10px; }
+
+.enum-seed-row {
+    margin-top: 8px;
+    font-size: 12px;
+}
+
+.enum-seed-input { width: 120px; }
+
+.enum-seed-note { margin: 6px 0 0 0; }
+
+.enum-step {
+    background: #f8f9fa;
+    border-radius: 6px;
+    padding: 12px;
+}
+
+.enum-step-hint {
+    font-size: 11px;
+    color: #666;
+    margin-bottom: 8px;
+}
+
+.scaffold-extract-btn { margin-bottom: 6px; }
+
+.scaffold-box {
+    font-size: 11px;
+    font-family: monospace;
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 8px;
+    min-height: 30px;
+    color: #333;
+}
+
+.control-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.slider-value {
+    font-size: 12px;
+    font-weight: bold;
+    min-width: 30px;
+}
+
+.slider-note {
+    font-size: 11px;
+    color: #888;
+    margin-top: 4px;
+}
+
+.combo-count-note {
+    font-size: 11px;
+    color: #888;
+}
+
+.enum-run-btn {
+    font-size: 14px;
+    padding: 12px;
+}
+
+.enum-status-text {
+    font-size: 12px;
+    color: #666;
+    text-align: center;
+    min-height: 20px;
+}
+
+.enum-progress-track {
+    background: #e0e0e0;
+    border-radius: 6px;
+    overflow: hidden;
+    height: 10px;
+}
+
+.enum-caption {
+    font-size: 11px;
+    color: #888;
+    text-align: center;
+    margin-top: 4px;
+}
+
+/* Page colours: the same on the three tool pages except for colours,
+   which come from custom properties set in :root in each page's own
+   stylesheet (--accent, --bb-mode-accent, --bb-mode-hover-bg). Kept last
+   in this file so that every rule here still follows the rest of it. */
+
+header {
+    background: var(--accent);
+    color: white;
+    padding: 16px 24px;
+    font-size: 20px;
+    font-weight: bold;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.card h3,
+.card > summary {
+    font-size: 13px;
+    font-weight: bold;
+    color: var(--accent);
+    margin-bottom: 10px;
+    padding-bottom: 6px;
+    border-bottom: 2px solid #f0f2f5;
+}
+
+.btn-primary { background: var(--accent); color: white; }
+
+/* Confirmation modal */
+.confirm-container h3 {
+    font-size: 16px;
+    margin-bottom: 12px;
+    color: var(--accent);
+}
+
+/* Subsection header */
+.subsection {
+    font-size: 12px;
+    font-weight: bold;
+    color: var(--accent);
+    margin: 8px 0 6px 0;
+}
+
+.lib-tag:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.lib-tag.selected {
+    background: var(--accent);
+    color: white;
+    border-color: var(--accent);
+}
+
+/* Enumeration modal */
+.r-group-header label {
+    font-size: 13px;
+    font-weight: bold;
+    color: var(--accent);
+}
+
+.bb-mode-tag:hover {
+    border-color: var(--bb-mode-accent);
+    background: var(--bb-mode-hover-bg);
+}
+
+.bb-mode-tag.selected {
+    background: var(--bb-mode-accent);
+    color: white;
+    border-color: var(--bb-mode-accent);
+}
+
+.ketcher-modal-title {
+    font-size: 15px;
+    font-weight: bold;
+    color: var(--accent);
+}
+
+.tool-modal-title {
+    font-size: 16px;
+    font-weight: bold;
+    color: var(--accent);
+}
+
+.enum-step-title {
+    font-size: 13px;
+    font-weight: bold;
+    color: var(--accent);
+    margin-bottom: 8px;
+}
+
+/* Building Blocks group header, built by renderBuildingBlockModes */
+.bb-group-header {
+    font-size: 11px;
+    font-weight: bold;
+    color: var(--accent);
+    margin-top: 12px;
+    margin-bottom: 4px;
+}

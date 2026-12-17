@@ -1,0 +1,262 @@
+    body {
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+    }
+
+    header {
+        background: #2c3e50;
+        color: white;
+        padding: 20px 24px;
+        font-size: 24px;
+        font-weight: bold;
+        text-align: center;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    }
+
+    .container {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 40px;
+    }
+
+    .card-container {
+        display: flex;
+        gap: 40px;
+        max-width: 1400px;
+    }
+
+    .tool-card {
+        background: white;
+        border-radius: 12px;
+        padding: 40px;
+        box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+        width: 400px;
+        text-align: center;
+        transition: transform 0.2s, box-shadow 0.2s;
+        cursor: pointer;
+        position: relative;
+    }
+
+    .info-icon {
+        position: absolute;
+        top: 16px;
+        right: 16px;
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        background: #eef1f4;
+        color: #2c3e50;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 16px;
+        font-weight: bold;
+        font-style: italic;
+        font-family: Georgia, 'Times New Roman', serif;
+        cursor: pointer;
+        transition: background 0.2s, transform 0.15s;
+        z-index: 2;
+    }
+
+    .info-icon:hover {
+        background: #dfe4e9;
+        transform: scale(1.1);
+    }
+
+    .modal-overlay {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0,0,0,0.5);
+        z-index: 100;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+    }
+
+    .modal-overlay.active {
+        display: flex;
+    }
+
+    .modal-box {
+        background: white;
+        border-radius: 12px;
+        max-width: 560px;
+        width: 100%;
+        max-height: 80vh;
+        overflow-y: auto;
+        padding: 32px;
+        position: relative;
+        box-shadow: 0 12px 40px rgba(0,0,0,0.3);
+        text-align: left;
+        cursor: default;
+    }
+
+    .modal-close {
+        position: absolute;
+        top: 16px;
+        right: 16px;
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        border: none;
+        background: #eef1f4;
+        color: #2c3e50;
+        font-size: 18px;
+        cursor: pointer;
+        line-height: 1;
+    }
+
+    .modal-close:hover {
+        background: #dfe4e9;
+    }
+
+    .modal-title {
+        font-size: 22px;
+        font-weight: bold;
+        color: #2c3e50;
+        margin-bottom: 6px;
+        padding-right: 40px;
+    }
+
+    .modal-subtitle {
+        font-size: 14px;
+        color: #888;
+        margin-bottom: 18px;
+        font-style: italic;
+    }
+
+    .modal-box p {
+        font-size: 15px;
+        color: #444;
+        line-height: 1.6;
+        margin-bottom: 14px;
+    }
+
+    .modal-box .prop-list {
+        list-style: none;
+        margin-top: 4px;
+    }
+
+    .modal-box .prop-list li {
+        font-size: 14px;
+        color: #444;
+        line-height: 1.5;
+        margin-bottom: 12px;
+        padding-left: 4px;
+    }
+
+    .modal-box .prop-list strong {
+        color: #2c3e50;
+    }
+
+    .tool-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 12px 32px rgba(0,0,0,0.25);
+    }
+
+    .tool-icon {
+        font-size: 72px;
+        margin-bottom: 20px;
+    }
+
+    .tool-title {
+        font-size: 28px;
+        font-weight: bold;
+        color: #2c3e50;
+        line-height: 1.25;
+        min-height: 2.5em;
+        margin-bottom: 16px;
+    }
+
+    .tool-description {
+        font-size: 15px;
+        color: #666;
+        line-height: 1.6;
+        margin-bottom: 24px;
+    }
+
+    .tool-button {
+        background: #2c3e50;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        padding: 14px 32px;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: background 0.2s;
+        width: 100%;
+    }
+
+    .tool-button:hover {
+        background: #34495e;
+    }
+
+    .pmi-card .tool-icon { color: #4A90D9; }
+    .pmi-card .tool-button { background: #4A90D9; }
+    .pmi-card .tool-button:hover { background: #3a7bc0; }
+
+    .umap-card .tool-icon { color: #27ae60; }
+    .umap-card .tool-button { background: #27ae60; }
+    .umap-card .tool-button:hover { background: #1e8449; }
+
+    .props-card .tool-icon { color: #8e44ad; }
+    .props-card .tool-button { background: #8e44ad; }
+    .props-card .tool-button:hover { background: #7d3c98; }
+
+    .features-list {
+        text-align: left;
+        margin: 20px 0;
+        padding-left: 20px;
+    }
+
+    .features-list li {
+        font-size: 14px;
+        color: #555;
+        margin-bottom: 8px;
+        line-height: 1.4;
+    }
+
+    footer {
+        text-align: center;
+        padding: 20px;
+        color: white;
+        font-size: 13px;
+        opacity: 0.9;
+    }
+
+    footer .data-note {
+        margin-bottom: 6px;
+    }
+
+    .footer-link {
+        background: none;
+        border: none;
+        padding: 0;
+        margin-left: 4px;
+        color: white;
+        font: inherit;
+        text-decoration: underline;
+        cursor: pointer;
+    }
+
+    @media (max-width: 900px) {
+        .card-container {
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .tool-card {
+            width: 100%;
+            max-width: 400px;
+        }
+    }

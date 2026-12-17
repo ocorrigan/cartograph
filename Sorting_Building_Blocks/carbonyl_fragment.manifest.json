@@ -1,0 +1,53 @@
+{
+  "input_file": "molport_building_blocks.csv",
+  "input_sha256": "91a960bf03389240f17b4da7a138dca77fe935ec4de98adb45437df8783c31a7",
+  "input_rows": 1053679,
+  "row_limit": null,
+  "dry_run": false,
+  "python_version": "3.10.20",
+  "rdkit_version": "2025.09.6",
+  "standardisation_policy_version": 1,
+  "standardisation_policy_fingerprint": "d2715499389f251b",
+  "carbonyl_selection_policy_version": 1,
+  "max_fragment_mw": 300.0,
+  "min_fragment_heavy_atoms": 2,
+  "round_down_to": 100,
+  "random_seed": 42,
+  "max_smiles_len": 2000,
+  "rows_passing_input_gate": 1024873,
+  "fragments_generated": 798037,
+  "unique_fragments": 51085,
+  "fragments_written": 51000,
+  "duplicates_collapsed": 660440,
+  "carbonyls_by_type": {
+    "amide": 259845,
+    "ester": 425206,
+    "ketone": 112986
+  },
+  "kept_by_type": {
+    "amide": 27464,
+    "ester": 5185,
+    "ketone": 18436
+  },
+  "rejection_counts": {
+    "disallowed_element": 28674,
+    "invalid_valence": 132,
+    "mw_over_limit": 86512,
+    "no_carbonyl": 491625
+  },
+  "warning_counts": {
+    "normalised": 1657,
+    "metal_disconnected": 3278,
+    "salt_stripped": 107641,
+    "largest_fragment_selected": 9447,
+    "isotopes_stripped": 1034,
+    "charge_neutralised": 12427,
+    "dummy_capped_with_hydrogen": 798037,
+    "stereocentre_lost_to_capping": 2
+  },
+  "stereo_lost_to_cap": 2,
+  "generated_utc": "2026-09-09T12:07:36+00:00",
+  "outputs": {
+    "carbonyl.csv": "d75e932ea49624b561e196d8bae874343224d97c059c0f351b5633dde894a438"
+  }
+}

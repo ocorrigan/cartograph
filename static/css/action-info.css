@@ -1,0 +1,132 @@
+/*
+ * action-info.css: styles for the "i" buttons and explainer modal added by
+ * action-info.js. Every class is prefixed action-info- so nothing here can
+ * collide with a page's own stylesheet. The look is a smaller version of the
+ * .info-icon and info modal on start.html.
+ */
+
+/* A wrapped action button and its icon. The row takes over the button's
+   bottom margin so vertical spacing in the panel is unchanged. */
+.action-info-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 6px;
+}
+
+/* A button switched off by the deployment profile (feature-off) takes its
+   row with it, so its "i" icon and the row's margin do not linger. Matching
+   on the child works whether action-info.js wraps the button before or
+   after the page applies /app_config. */
+.action-info-row:has(> .feature-off) {
+    display: none;
+}
+
+.action-info-row > button:not(.action-info-btn) {
+    flex: 1;
+    min-width: 0;
+    margin-bottom: 0;
+}
+
+.action-info-btn {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: #eef1f4;
+    color: #2c3e50;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 12px;
+    font-weight: bold;
+    font-style: italic;
+    line-height: 1;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.action-info-btn:hover {
+    background: #dfe4e9;
+}
+
+.action-info-btn:focus-visible {
+    outline: 2px solid #2980b9;
+    outline-offset: 1px;
+}
+
+/* Modal. z-index 4000 sits above every page modal overlay on the tool pages
+   (1000-3000) and below the bulk PMI progress overlay (10000), which is meant
+   to cover everything while a job runs. */
+.action-info-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 4000;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.action-info-overlay.action-info-open {
+    display: flex;
+}
+
+.action-info-box {
+    background: white;
+    border-radius: 12px;
+    max-width: 480px;
+    width: 100%;
+    max-height: 80vh;
+    overflow-y: auto;
+    padding: 28px;
+    position: relative;
+    box-sizing: border-box;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.3);
+    text-align: left;
+    cursor: default;
+}
+
+.action-info-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    border-radius: 50%;
+    border: none;
+    background: #eef1f4;
+    color: #2c3e50;
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.action-info-close:hover {
+    background: #dfe4e9;
+}
+
+.action-info-title {
+    font-size: 18px;
+    font-weight: bold;
+    color: #2c3e50;
+    margin: 0 0 12px;
+    padding-right: 40px;
+}
+
+.action-info-body p {
+    font-size: 14px;
+    color: #444;
+    line-height: 1.6;
+    margin: 0 0 12px;
+}
+
+.action-info-body p:last-child {
+    margin-bottom: 0;
+}

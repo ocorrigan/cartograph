@@ -1,0 +1,67 @@
+/*
+ * fg-filters.css: the per-R-group "Exclude functional groups" panel built by
+ * fg-filters.js. Every class is prefixed fg- so nothing here can collide with
+ * a page's own stylesheet. Colours follow action-info.css.
+ */
+
+.fg-exclude {
+    margin: 4px 0 10px;
+    font-size: 12px;
+    color: #2c3e50;
+}
+
+.fg-exclude > summary {
+    cursor: pointer;
+    padding: 3px 0;
+    font-weight: 600;
+}
+
+.fg-exclude > summary:focus-visible {
+    outline: 2px solid #2980b9;
+    outline-offset: 1px;
+}
+
+.fg-count {
+    color: #2980b9;
+}
+
+.fg-body {
+    padding: 6px 8px;
+    border-radius: 4px;
+    background: #eef1f4;
+}
+
+.fg-category + .fg-category {
+    margin-top: 6px;
+}
+
+.fg-category-name {
+    margin-bottom: 2px;
+    font-weight: 600;
+    color: #5d6d7e;
+}
+
+.fg-option {
+    display: block;
+    padding: 1px 0;
+    cursor: pointer;
+}
+
+.fg-footer {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 6px;
+}
+
+.fg-clear {
+    flex: none;
+    width: auto;
+    margin: 0;
+    padding: 2px 10px;
+    font-size: 12px;
+}
+
+.fg-kept {
+    color: #5d6d7e;
+}

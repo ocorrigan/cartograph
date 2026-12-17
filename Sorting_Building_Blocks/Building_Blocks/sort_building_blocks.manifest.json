@@ -1,0 +1,182 @@
+{
+  "input_file": "molport_building_blocks.csv",
+  "input_sha256": "91a960bf03389240f17b4da7a138dca77fe935ec4de98adb45437df8783c31a7",
+  "rows_read": 1053679,
+  "row_limit": null,
+  "python_version": "3.10.20",
+  "rdkit_version": "2025.09.6",
+  "standardisation_policy_version": 1,
+  "standardisation_policy_fingerprint": "4931eaa0e24e869d",
+  "allowed_elements": [
+    "Br",
+    "C",
+    "Cl",
+    "F",
+    "H",
+    "I",
+    "N",
+    "O",
+    "P",
+    "S",
+    "Si"
+  ],
+  "extended_block_elements": [
+    "B"
+  ],
+  "effective_elements": [
+    "B",
+    "Br",
+    "C",
+    "Cl",
+    "F",
+    "H",
+    "I",
+    "N",
+    "O",
+    "P",
+    "S",
+    "Si"
+  ],
+  "extended_element_counts": {
+    "B": 23292
+  },
+  "extended_by_class": {
+    "Boronic_Acids_Esters": {
+      "B": 14115
+    },
+    "Ketones": {
+      "B": 257
+    },
+    "Heteroaryl_Halides": {
+      "B": 587
+    },
+    "Aldehydes": {
+      "B": 486
+    },
+    "Secondary_Amines": {
+      "B": 459
+    },
+    "Alkenes": {
+      "B": 909
+    },
+    "Primary_Amines": {
+      "B": 663
+    },
+    "Aryl_Halides": {
+      "B": 1790
+    },
+    "Alkyl_Halides": {
+      "B": 115
+    },
+    "Carboxylic_Acids": {
+      "B": 362
+    },
+    "Nitriles": {
+      "B": 642
+    },
+    "Aliphatic_Alcohols": {
+      "B": 379
+    },
+    "Anilines": {
+      "B": 487
+    },
+    "Phenols": {
+      "B": 465
+    },
+    "Terminal_Alkynes": {
+      "B": 28
+    },
+    "Thiols": {
+      "B": 5
+    },
+    "Azides": {
+      "B": 14
+    },
+    "Sulfonyl_Chlorides": {
+      "B": 2
+    }
+  },
+  "selection_policy_version": 2,
+  "max_block_mw": 300.0,
+  "min_block_heavy_atoms": 3,
+  "heteroaryl_scope": "ring_system",
+  "allow_multiple_classes": true,
+  "status_counts": {
+    "kept": 554157,
+    "no_class_matched": 99603,
+    "duplicate": 39561,
+    "mw_over_limit": 355243,
+    "disallowed_element": 4748,
+    "invalid_valence": 132,
+    "too_small": 235
+  },
+  "warning_counts": {
+    "salt_stripped": 107641,
+    "charge_neutralised": 12187,
+    "metal_disconnected": 3278,
+    "normalised": 1657,
+    "largest_fragment_selected": 9447,
+    "isotopes_stripped": 1039
+  },
+  "class_counts": {
+    "Aryl_Halides": 82186,
+    "Heteroaryl_Halides": 56649,
+    "Boronic_Acids_Esters": 14115,
+    "Terminal_Alkynes": 8167,
+    "Alkenes": 47635,
+    "Primary_Amines": 124842,
+    "Secondary_Amines": 88058,
+    "Anilines": 54599,
+    "Thiols": 4888,
+    "Carboxylic_Acids": 106431,
+    "Aldehydes": 24952,
+    "Ketones": 46731,
+    "Sulfonyl_Chlorides": 3299,
+    "Nitriles": 35946,
+    "Alkyl_Halides": 23798,
+    "Aliphatic_Alcohols": 60857,
+    "Phenols": 34013,
+    "Azides": 1674
+  },
+  "duplicates_collapsed": {
+    "Primary_Amines": 18857,
+    "Anilines": 4448,
+    "Aldehydes": 311,
+    "Aryl_Halides": 2923,
+    "Carboxylic_Acids": 7415,
+    "Phenols": 1378,
+    "Ketones": 1045,
+    "Secondary_Amines": 14209,
+    "Aliphatic_Alcohols": 3870,
+    "Heteroaryl_Halides": 1568,
+    "Boronic_Acids_Esters": 285,
+    "Alkyl_Halides": 701,
+    "Nitriles": 594,
+    "Alkenes": 1370,
+    "Thiols": 199,
+    "Sulfonyl_Chlorides": 36,
+    "Terminal_Alkynes": 206,
+    "Azides": 119
+  },
+  "generated_utc": "2026-09-08T09:41:48+00:00",
+  "outputs": {
+    "Aryl_Halides.csv": "8064baab292b1a4a6f4e3eeb799006ab816f3fec89d2e1caf74baf237e964641",
+    "Heteroaryl_Halides.csv": "99790414c5bdcb1c2ff8e0fa3d6816e032b424f6e48a44f68b2dc22740adafb7",
+    "Boronic_Acids_Esters.csv": "3fbb42cd6d66e74f41dea2ed06e74075e0cc75f27ebebdf21db9d87bce58d724",
+    "Terminal_Alkynes.csv": "6201accb195cc01539a0a27ca2dc11378ede6046585e0e3b0d03a75cf7249db6",
+    "Alkenes.csv": "cd270bd8934b69c267b8e293e1cca98877f570dc565fc2686ae7dd0ada79e3fd",
+    "Primary_Amines.csv": "15af72ebbcf9086157cafe75e186e97fc5922295ecdb2c9291936b5dec9177c5",
+    "Secondary_Amines.csv": "72a3f8b30d731bc9d188ecfcdb0424447f5498ce3936f48b05859aac55d0eb0d",
+    "Anilines.csv": "38bf83cea1fe8a415c76930942b714ac7343e627c614a47c9c893ee3904ebf3b",
+    "Thiols.csv": "c2139031c7fffce1decad8b6bb88ca44d2e2a2fb359390fffecce0e9a77008b2",
+    "Carboxylic_Acids.csv": "a9e0efe46e2d2d15d7eb9cf1c54ae024c1d518b627cc802a3f9b4bbd8762e3e0",
+    "Aldehydes.csv": "e88b3e5177384207dfe8d45f19fa07ddd7d4763d5b477af594e0f6889b8c9683",
+    "Ketones.csv": "729c8d898ef6617c4fb097b549eae0df4fa2f42a4a6aea345a1374a8a9d0fbf8",
+    "Sulfonyl_Chlorides.csv": "16566b98aef0bbfa2ffc355af50619a148136c3891d783d94b2bb7a951435da2",
+    "Nitriles.csv": "af67d0c21a11311e7fbbcbb2f3f7ee6e384dd72052e4a46a7099cfedb896f6aa",
+    "Alkyl_Halides.csv": "93ffa6ca2cbe58061f7ae8e5f46442e4995a81c7238a4d72d9ae7e2c4c235ad0",
+    "Aliphatic_Alcohols.csv": "21e97e0b5ebe078d018712e52fd387aba2379fe28399b7d14c5407036f31575c",
+    "Phenols.csv": "3dd8e93d9fab040ecf31327f0d7e6e01c75e1f8005060ad782673cc0cbb96066",
+    "Azides.csv": "e011e48300cf2737f35ca66d0cd57091ec02dfadfe2dc7c74e2b198d55995b11"
+  }
+}

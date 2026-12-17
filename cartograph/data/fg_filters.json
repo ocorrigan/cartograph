@@ -1,0 +1,177 @@
+[
+  {
+    "id": "any_halogen",
+    "label": "Any halogen (F, Cl, Br, I)",
+    "category": "Halogens",
+    "smarts": "[F,Cl,Br,I]",
+    "note": "Any F, Cl, Br or I atom, including CF3 and aryl fluorides."
+  },
+  {
+    "id": "aryl_halide",
+    "label": "Aryl / heteroaryl halide (Cl, Br, I)",
+    "category": "Halogens",
+    "smarts": "[Cl,Br,I]c",
+    "note": "Cl, Br or I on an aromatic carbon. Excludes aryl fluorides; use any_halogen for those."
+  },
+  {
+    "id": "alkyl_halide",
+    "label": "Alkyl halide (Cl, Br, I)",
+    "category": "Halogens",
+    "smarts": "[Cl,Br,I][CX4]",
+    "note": "Cl, Br or I on an sp3 carbon. Excludes C-F so CF3 is not caught; use any_halogen for that. Carbon capping means a fragment's own * counts as a carbon neighbour."
+  },
+  {
+    "id": "carboxylic_acid",
+    "label": "Carboxylic acid",
+    "category": "Carbonyl",
+    "smarts": "[CX3](=O)[OX2H1,OX1-]",
+    "note": "Neutral acid or carboxylate."
+  },
+  {
+    "id": "ester",
+    "label": "Ester",
+    "category": "Carbonyl",
+    "smarts": "[#6][CX3](=O)[OX2][#6]",
+    "note": "Carbon on both sides. Carbon capping means *OC(=O)C and *C(=O)OC both count as esters in the product."
+  },
+  {
+    "id": "aldehyde",
+    "label": "Aldehyde",
+    "category": "Carbonyl",
+    "smarts": "[CX3H1](=O)[#6]",
+    "note": "Formaldehyde is not matched. Carbon capping makes *C=O an aldehyde in the product."
+  },
+  {
+    "id": "ketone",
+    "label": "Ketone",
+    "category": "Carbonyl",
+    "smarts": "[#6][CX3](=O)[#6]",
+    "note": "Carbonyl with carbon on both sides; carbon capping means *C(=O)C counts."
+  },
+  {
+    "id": "amide",
+    "label": "Amide",
+    "category": "Carbonyl",
+    "smarts": "[NX3][CX3](=[OX1])[#6]",
+    "note": "Carboxamides only; ureas and carbamates are not matched because the carbonyl carbon needs a carbon neighbour."
+  },
+  {
+    "id": "acyl_halide",
+    "label": "Acyl halide",
+    "category": "Reactive",
+    "smarts": "[CX3](=O)[F,Cl,Br,I]",
+    "note": ""
+  },
+  {
+    "id": "sulfonyl_halide",
+    "label": "Sulfonyl halide",
+    "category": "Reactive",
+    "smarts": "[SX4](=O)(=O)[F,Cl,Br,I]",
+    "note": "Includes sulfonyl fluorides."
+  },
+  {
+    "id": "isocyanate",
+    "label": "Isocyanate / isothiocyanate",
+    "category": "Reactive",
+    "smarts": "[NX2]=[CX2]=[O,S]",
+    "note": ""
+  },
+  {
+    "id": "michael_acceptor",
+    "label": "α,β-Unsaturated carbonyl",
+    "category": "Reactive",
+    "smarts": "[CX3]=[CX3][CX3]=[OX1]",
+    "note": "Non-aromatic C=C conjugated to a carbonyl. Unsaturated nitriles and sulfones are not matched."
+  },
+  {
+    "id": "epoxide",
+    "label": "Epoxide",
+    "category": "Reactive",
+    "smarts": "[OX2r3]1[#6r3][#6r3]1",
+    "note": ""
+  },
+  {
+    "id": "azide",
+    "label": "Azide",
+    "category": "Reactive",
+    "smarts": "[$(N=[N+]=[N-]),$([N-][N+]#N)]",
+    "note": "Both charge-separated resonance forms."
+  },
+  {
+    "id": "primary_amine",
+    "label": "Primary alkyl amine",
+    "category": "Nitrogen",
+    "smarts": "[NX3;H2;+0][CX4]",
+    "note": "Neutral NH2 on sp3 carbon. Carbon capping means *N is a primary amine in the product."
+  },
+  {
+    "id": "secondary_amine",
+    "label": "Secondary alkyl amine",
+    "category": "Nitrogen",
+    "smarts": "[NX3;H1;+0]([CX4])[CX4]",
+    "note": "Neutral NH with two sp3 carbons. Amides, sulfonamides and anilines are not matched."
+  },
+  {
+    "id": "tertiary_amine",
+    "label": "Tertiary alkyl amine",
+    "category": "Nitrogen",
+    "smarts": "[NX3;H0;+0]([CX4])([CX4])[CX4]",
+    "note": "Neutral N with three sp3 carbons."
+  },
+  {
+    "id": "aniline",
+    "label": "Aryl amine (NH₂ / NHR)",
+    "category": "Nitrogen",
+    "smarts": "[NX3;H2,H1;+0;!$(N[C,S,P]=[O,S,N])]c",
+    "note": "NH2 or NHR on an aromatic carbon; acylated, sulfonylated and amidine-type nitrogens are not matched. N,N-disubstituted anilines are not matched."
+  },
+  {
+    "id": "nitro",
+    "label": "Nitro",
+    "category": "Nitrogen",
+    "smarts": "[$([NX3](=O)=O),$([NX3+](=O)[O-])]",
+    "note": "Both the charge-separated and pentavalent forms."
+  },
+  {
+    "id": "nitrile",
+    "label": "Nitrile",
+    "category": "Nitrogen",
+    "smarts": "[NX1]#[CX2]",
+    "note": ""
+  },
+  {
+    "id": "alcohol",
+    "label": "Alcohol",
+    "category": "Oxygen / sulfur",
+    "smarts": "[OX2H][CX4]",
+    "note": "OH on sp3 carbon. Carbon capping means *O (a free hydroxyl) matches, while *OC is an ether in the product and does not."
+  },
+  {
+    "id": "phenol",
+    "label": "Phenol",
+    "category": "Oxygen / sulfur",
+    "smarts": "[OX2H]c",
+    "note": ""
+  },
+  {
+    "id": "thiol",
+    "label": "Thiol",
+    "category": "Oxygen / sulfur",
+    "smarts": "[SX2H]",
+    "note": "Alkyl and aryl thiols."
+  },
+  {
+    "id": "alkene",
+    "label": "Alkene (non-aromatic C=C)",
+    "category": "Unsaturation",
+    "smarts": "[CX3]=[CX3]",
+    "note": "Any non-aromatic C=C, including those in α,β-unsaturated carbonyls."
+  },
+  {
+    "id": "alkyne",
+    "label": "Alkyne",
+    "category": "Unsaturation",
+    "smarts": "[CX2]#[CX2]",
+    "note": ""
+  }
+]

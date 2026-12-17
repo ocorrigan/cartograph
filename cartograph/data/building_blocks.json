@@ -1,0 +1,331 @@
+{
+  "Aldehydes": [
+    {
+      "file": "aldehyde_deox.csv",
+      "mode": "Reductive Amination",
+      "description": "Alkyl fragment only",
+      "guidance": "Works best when R-group connects to nitrogen. Draw N-containing scaffold in Ketcher first.",
+      "icon": "⚠️"
+    },
+    {
+      "file": "aldehyde_reduc.csv",
+      "mode": "Nucleophilic Addition",
+      "description": "Fragment attaches next to hydroxyl",
+      "guidance": null,
+      "icon": null
+    }
+  ],
+  "Ketones": [
+    {
+      "file": "ketone_deox.csv",
+      "mode": "Reductive Amination",
+      "description": "Alkyl fragment only",
+      "guidance": "Works best when R-group connects to nitrogen. Draw N-containing scaffold in Ketcher first.",
+      "icon": "⚠️"
+    },
+    {
+      "file": "ketone_reduc.csv",
+      "mode": "Nucleophilic Addition",
+      "description": "Fragment attaches next to hydroxyl",
+      "guidance": null,
+      "icon": null
+    }
+  ],
+  "Alcohols": [
+    {
+      "file": "alkyl_alcohol_add.csv",
+      "mode": "Through Oxygen",
+      "description": "Addition through oxygen atom",
+      "guidance": null,
+      "icon": null
+    },
+    {
+      "file": "alcohol_deox.csv",
+      "mode": "Deoxygenative Coupling",
+      "description": "Alkyl fragment only",
+      "guidance": null,
+      "icon": null
+    }
+  ],
+  "Phenols": [
+    {
+      "file": "phenol_add.csv",
+      "mode": "Through Oxygen",
+      "description": "Addition through oxygen atom",
+      "guidance": null,
+      "icon": null
+    },
+    {
+      "file": "phenol_deox.csv",
+      "mode": "Deoxygenative Coupling",
+      "description": "Aryl fragment only",
+      "guidance": null,
+      "icon": null
+    }
+  ],
+  "Primary Amines": [
+    {
+      "file": "primary_amine_add.csv",
+      "mode": "Through Nitrogen",
+      "description": "Addition through nitrogen atom",
+      "guidance": null,
+      "icon": null
+    },
+    {
+      "file": "primary_amine_deamin.csv",
+      "mode": "Deaminative Coupling",
+      "description": "Alkyl fragment only",
+      "guidance": null,
+      "icon": null
+    },
+    {
+      "file": "primary_amine_hat.csv",
+      "mode": "Hydrogen Atom Transfer",
+      "description": "Adds to carbon next to nitrogen",
+      "guidance": null,
+      "icon": null
+    },
+    {
+      "file": "primary_amines_alpha_sidechain.csv",
+      "mode": "Alpha Carbon Sidechain",
+      "description": "Sidechain attachment",
+      "guidance": "Draw carbon-nitrogen skeleton in Ketcher first, then attach sidechain to R-group position.",
+      "icon": "⚠️"
+    }
+  ],
+  "Secondary Amines": [
+    {
+      "file": "secondary_amine_add.csv",
+      "mode": "Through Nitrogen",
+      "description": "Addition through nitrogen atom",
+      "guidance": null,
+      "icon": null
+    },
+    {
+      "file": "secondary_amine_hat.csv",
+      "mode": "Hydrogen Atom Transfer",
+      "description": "Adds to carbon next to nitrogen",
+      "guidance": null,
+      "icon": null
+    }
+  ],
+  "Anilines": [
+    {
+      "file": "aniline_add.csv",
+      "mode": "Through Nitrogen",
+      "description": "Addition through nitrogen atom",
+      "guidance": null,
+      "icon": null
+    },
+    {
+      "file": "aniline_deamin.csv",
+      "mode": "Deaminative Coupling",
+      "description": "Aryl fragment only",
+      "guidance": null,
+      "icon": null
+    }
+  ],
+  "Thiols": [
+    {
+      "file": "thiol_add.csv",
+      "mode": "Through Sulfur",
+      "description": "Addition through sulfur atom",
+      "guidance": null,
+      "icon": null
+    },
+    {
+      "file": "thiol_dethio.csv",
+      "mode": "Dethiolative Coupling",
+      "description": "Alkyl fragment only",
+      "guidance": null,
+      "icon": null
+    }
+  ],
+  "Alkenes (Michael Acceptor)": [
+    {
+      "file": "michael_acceptor_alkene_add.csv",
+      "mode": "Heck-type Addition",
+      "description": "Direct alkene addition",
+      "guidance": null,
+      "icon": null
+    },
+    {
+      "file": "michael_acceptor_alkene_conj.csv",
+      "mode": "Conjugate Addition",
+      "description": "1,4-Addition to Michael acceptor",
+      "guidance": null,
+      "icon": null
+    },
+    {
+      "file": "michael_acceptor_alkene_sidechain.csv",
+      "mode": "Sidechain Addition",
+      "description": "Carbonyl sidechain attachment",
+      "guidance": "Draw cycloaddition skeleton in Ketcher first, then attach sidechain to R-group position.",
+      "icon": "⚠️"
+    }
+  ],
+  "Alkenes (Unactivated)": [
+    {
+      "file": "unactivated_alkene_add.csv",
+      "mode": "Heck-type Addition",
+      "description": "Direct alkene addition",
+      "guidance": null,
+      "icon": null
+    },
+    {
+      "file": "unactivated_alkene_conj.csv",
+      "mode": "Conjugate Addition",
+      "description": "1,4-Addition pattern",
+      "guidance": null,
+      "icon": null
+    },
+    {
+      "file": "unactivated_alkene_sidechain.csv",
+      "mode": "Sidechain Addition",
+      "description": "Sidechain attachment",
+      "guidance": "Draw cycloaddition skeleton in Ketcher first, then attach sidechain to R-group position.",
+      "icon": "⚠️"
+    }
+  ],
+  "Alkenes (Vinyl Arene)": [
+    {
+      "file": "vinyl_arene_alkene_add.csv",
+      "mode": "Heck-type Addition",
+      "description": "Direct alkene addition",
+      "guidance": null,
+      "icon": null
+    },
+    {
+      "file": "vinyl_arene_alkene_conj.csv",
+      "mode": "Conjugate Addition",
+      "description": "1,4-Addition pattern",
+      "guidance": null,
+      "icon": null
+    },
+    {
+      "file": "vinyl_arene_alkene_sidechain.csv",
+      "mode": "Sidechain Addition",
+      "description": "Aryl sidechain attachment",
+      "guidance": "Draw cycloaddition skeleton in Ketcher first, then attach aryl sidechain to R-group position.",
+      "icon": "⚠️"
+    }
+  ],
+  "All Alkenes": [
+    {
+      "file": "alkene_add.csv",
+      "mode": "Heck-type Addition",
+      "description": "Direct alkene addition",
+      "guidance": null,
+      "icon": null
+    }
+  ],
+  "Aryl/Heteroaryl Halides": [
+    {
+      "file": "aryl_halide.csv",
+      "mode": "Aryl Coupling",
+      "description": "Suzuki-type aryl addition",
+      "guidance": null,
+      "icon": null
+    },
+    {
+      "file": "heteroaryl_halide.csv",
+      "mode": "Heteroaryl Coupling",
+      "description": "Suzuki-type heteroaryl addition",
+      "guidance": null,
+      "icon": null
+    }
+  ],
+  "Alkyl Halides": [
+    {
+      "file": "alkyl_halide.csv",
+      "mode": "Alkyl Addition",
+      "description": "Alkyl group addition",
+      "guidance": null,
+      "icon": null
+    }
+  ],
+  "Boronic Acids/Esters": [
+    {
+      "file": "boronic.csv",
+      "mode": "Suzuki Coupling",
+      "description": "Boronic acid/ester coupling",
+      "guidance": null,
+      "icon": null
+    }
+  ],
+  "Terminal Alkynes": [
+    {
+      "file": "terminal_alkyne.csv",
+      "mode": "Sonogashira Coupling",
+      "description": "Terminal alkyne addition",
+      "guidance": null,
+      "icon": null
+    },
+    {
+      "file": "terminal_alkyne_sidechain.csv",
+      "mode": "Click",
+      "description": "Alkyl group addition",
+      "guidance": "Draw triazole skeleton in Ketcher first, then attach alkyl sidechain to R-group position.",
+      "icon": "⚠️"
+    }
+  ],
+  "Carboxylic Acids": [
+    {
+      "file": "carboxylic_acid_decarbox.csv",
+      "mode": "Decarboxylative Coupling",
+      "description": "Alkyl addition via decarboxylation",
+      "guidance": null,
+      "icon": null
+    },
+    {
+      "file": "carboxylic_acid_deox.csv",
+      "mode": "Amide Coupling (Deoxy)",
+      "description": "Carbonyl addition without OH",
+      "guidance": "Works best when R-group connects to nitrogen. Draw N-containing scaffold in Ketcher first.",
+      "icon": "⚠️"
+    }
+  ],
+  "Amino Acids": [
+    {
+      "file": "amino_acid_decarbox.csv",
+      "mode": "Decarboxylative Coupling",
+      "description": "Alkyl addition via decarboxylation",
+      "guidance": null,
+      "icon": null
+    },
+    {
+      "file": "amino_acid_deox.csv",
+      "mode": "Amide Coupling (Deoxy)",
+      "description": "Carbonyl addition without OH",
+      "guidance": "Works best when R-group connects to nitrogen. Draw N-containing scaffold in Ketcher first.",
+      "icon": "⚠️"
+    }
+  ],
+  "Azides": [
+    {
+      "file": "azide.csv",
+      "mode": "Click Reaction",
+      "description": "Alkyl group addition",
+      "guidance": "Draw triazole skeleton in Ketcher first, then attach alkyl sidechain to R-group position.",
+      "icon": "⚠️"
+    }
+  ],
+  "Nitriles": [
+    {
+      "file": "nitrile_reduc.csv",
+      "mode": "Nucleophilic Addition",
+      "description": "Fragment attaches next to imine",
+      "guidance": null,
+      "icon": null
+    }
+  ],
+  "Sulfonyl Chlorides": [
+    {
+      "file": "sulfonyl_chloride.csv",
+      "mode": "Sulfonyl Addition",
+      "description": "Sulfonyl group addition",
+      "guidance": null,
+      "icon": null
+    }
+  ]
+}

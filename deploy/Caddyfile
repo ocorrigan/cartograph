@@ -1,0 +1,107 @@
+# Caddy in front of Cartograph: HTTPS, access control, limits and logging.
+#
+# Settings come from deploy/.env (copy deploy/env.example). Caddy reads
+# {$NAME} placeholders when it loads this file:
+#   CARTOGRAPH_DOMAIN       the public hostname; Caddy fetches and renews
+#                           its certificate (default: localhost, with
+#                           Caddy's own local certificate)
+#   CARTOGRAPH_ACCESS       private (default) or public
+#   CARTOGRAPH_AUTH_USER    username for private mode
+#   CARTOGRAPH_AUTH_HASH    bcrypt hash for private mode, from
+#                           caddy hash-password
+#
+# Caddy runs on the host network (compose.yaml), so {remote_host} is the
+# visitor's real address and the app is reached on 127.0.0.1, the only
+# address uvicorn trusts X-Forwarded-For from.
+
+# Access modes. Private is the default, so a missing setting fails closed.
+(private) {
+	basic_auth {
+		{$CARTOGRAPH_AUTH_USER} {$CARTOGRAPH_AUTH_HASH}
+	}
+}
+(public) {
+}
+
+{$CARTOGRAPH_DOMAIN:localhost} {
+	import {$CARTOGRAPH_ACCESS:private}
+
+	# Routes for the operator, not for visitors. /app_config stays open:
+	# every page reads it.
+	@internal path /heavy_stats /docs /docs/* /redoc /openapi.json
+	respond @internal 404
+
+	# The largest request the app accepts is a 16 MB SVG export
+	# (MAX_SVG_REQUEST_BYTES); anything bigger is refused here first.
+	request_body {
+		max_size 20MB
+	}
+
+	# Per-address limits (caddy-ratelimit, built in by caddy.Dockerfile).
+	# Over a limit the visitor gets 429 with Retry-After. The app's own
+	# queue still bounds the CPU work; these stop one address from filling
+	# that queue for everyone else.
+	rate_limit {
+		# Every heavy calculation is a POST.
+		zone heavy {
+			match {
+				method POST
+			}
+			key {remote_host}
+			events 120
+			window 1m
+		}
+		# Everything else except static files, mostly /mol_image depictions
+		# (View Structures fetches one per molecule).
+		zone general {
+			match {
+				not path /static/*
+			}
+			key {remote_host}
+			events 1200
+			window 1m
+		}
+	}
+
+	# Compress static files only (Ketcher's bundle is ~24 MB uncompressed).
+	# API responses are left alone so the NDJSON streams are not buffered.
+	@static path /static/*
+	encode @static zstd gzip
+
+	reverse_proxy 127.0.0.1:7860 {
+		# Send each NDJSON line on as soon as the app writes it.
+		flush_interval -1
+	}
+
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		-Server
+	}
+
+	# Access log: no request bodies, no query-string SMILES, and addresses
+	# truncated (IPv4 to /24, IPv6 to /48). Kept for 14 days.
+	log {
+		output file /data/logs/access.log {
+			roll_size 10MiB
+			roll_keep 10
+			roll_keep_for 336h
+		}
+		format filter {
+			wrap json
+			fields {
+				request>uri query {
+					delete smiles
+				}
+				request>remote_ip ip_mask {
+					ipv4 24
+					ipv6 48
+				}
+				request>client_ip ip_mask {
+					ipv4 24
+					ipv6 48
+				}
+				request>headers>Referer delete
+			}
+		}
+	}
+}

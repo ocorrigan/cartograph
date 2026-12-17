@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use Cartograph in your work, please cite it as below."
+title: "Cartograph"
+abstract: >-
+  An interactive, no-code web application for the visual assessment of
+  molecular shape (PMI), chemical space (UMAP) and physicochemical properties,
+  for combinatorial and DNA-encoded library chemistry.
+type: software
+authors:
+  - family-names: Corrigan
+    given-names: Oliver
+    affiliation: Lancaster University
+version: 1.0.0
+date-released: 2026-12-18
+license: BSD-3-Clause
+repository-code: "https://github.com/ocorrigan/cartograph"
+url: "https://cartograph-chem.duckdns.org/"
+keywords:
+  - cheminformatics
+  - PMI plot
+  - UMAP
+  - chemical space
+  - DNA-encoded library
+  - RDKit

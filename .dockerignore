@@ -1,0 +1,41 @@
+# Allow-list: everything is excluded, then only what the server needs at
+# runtime is let back in. A new file in the repo stays out of the image
+# until it is added here, so the .git folder, tests, docs, logs, the raw
+# downloads, the MolPort catalogue and the full-size library originals can
+# never end up in an image by accident.
+*
+
+# Code
+!server.py
+!pmi_core.py
+!cartograph/
+
+# Front end (Ketcher and Plotly are vendored inside static/)
+!static/
+
+# Background datasets: the trios, PMI variants and manifests the app loads,
+# plus the {stem}_1500.csv inputs and precompute_datasets.py, which the PMI
+# reproducibility gate needs inside the image. Downloaded/ and Sampling/
+# stay out.
+!Background_Datasets/*.csv
+!Background_Datasets/*.json
+!Background_Datasets/precompute_datasets.py
+
+# Fragment libraries: the CSVs directly inside each library folder, which
+# is all the loader reads. _full_size_originals/ stays out.
+!Fragment_Libraries/*/*.csv
+
+# Metadata and licences, including the data licences beside the data
+!environment.yml
+!LICENSE
+!README.md
+!THIRD_PARTY_NOTICES.md
+!licenses/
+!Background_Datasets/LICENSE.md
+!Fragment_Libraries/LICENSE.md
+
+# Exclusions inside the allowed folders
+**/__pycache__
+**/*.pyc
+# Gitignored and not used by any page, so the image matches a fresh clone.
+static/smiles-drawer.min.js

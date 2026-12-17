@@ -1,0 +1,55 @@
+{
+  "dropped": {},
+  "error": null,
+  "force_fields": {},
+  "fp_bits": 2048,
+  "fp_radius": 2,
+  "generated_utc": "2026-09-23T09:33:50.999562Z",
+  "generator": "precompute_datasets.py",
+  "input_file": "dos_del_1500.csv",
+  "input_rows": 1500,
+  "input_sha256": "69f1ea5651f8e4d810a921b2c7326424788a19bfddec58e66c57a09b4aece287",
+  "limit": null,
+  "numpy_version": "2.2.6",
+  "outputs": {
+    "dos_del_1000_pmi.csv": "3abc31dd9c6f6afd91628d333d1bed6336f5249431f07062ce6ccb2588360941",
+    "dos_del_1000_props.csv": "26261bc738c15a98e98faea1b76f3d746299a0bbbe6499a20ba68a135bf0619c",
+    "dos_del_1000_umap.csv": "8688a4fed3e99bf0bf5eaea18bc965a8a01363dbad10cbc261c9a36ccc0711a3",
+    "dos_del_1000_umap_n30.csv": "a92ac79584cd935bc39685eb5a19bb92515e6836f85f8a3d376007887ac4821f",
+    "dos_del_1000_umap_n5.csv": "367c8f79d792d7255fa095c3d63d43c6ecd455e60b5f3372c321c519a1c03b06"
+  },
+  "parts_skipped": [],
+  "parts_written": [
+    "umap_n5",
+    "umap_n30"
+  ],
+  "pmi_num_confs": 30,
+  "pmi_seed": 42,
+  "pmi_statuses": {},
+  "python_version": "3.10.20",
+  "rdkit_version": "2025.09.6",
+  "rows": 1500,
+  "selected_rows": 1000,
+  "standardisation_policy_fingerprint": "d2715499389f251b",
+  "standardisation_policy_version": 1,
+  "suffix": "",
+  "target_rows": 1000,
+  "umap_learn_version": "0.5.12",
+  "umap_params_by_n": {
+    "30": {
+      "metric": "jaccard",
+      "min_dist": 0.1,
+      "n_components": 2,
+      "n_neighbors": 30,
+      "random_state": 42
+    },
+    "5": {
+      "metric": "jaccard",
+      "min_dist": 0.1,
+      "n_components": 2,
+      "n_neighbors": 5,
+      "random_state": 42
+    }
+  },
+  "umap_params_used": null
+}

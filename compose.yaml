@@ -1,0 +1,56 @@
+# The hosted deployment: the Cartograph image behind Caddy.
+# Used on the Linux server through deploy/deploy.sh. For a quick local
+# check, `docker run` (DEPLOY.md) is simpler: Caddy's host networking
+# behaves differently under Docker Desktop.
+
+name: cartograph
+
+services:
+  app:
+    build: .
+    image: cartograph:latest
+    restart: unless-stopped
+    environment:
+      CARTOGRAPH_PROFILE: web
+      CARTOGRAPH_WORKERS: "2"
+      # Caddy writes the access log (without query-string SMILES), so
+      # uvicorn's own, which records full URLs, is switched off.
+      UVICORN_ACCESS_LOG: "false"
+      FORWARDED_ALLOW_IPS: "127.0.0.1"
+    # Reachable only from the server itself; the public way in is Caddy.
+    ports:
+      - "127.0.0.1:7860:7860"
+    # The app writes nothing at runtime except numba's cache in /tmp.
+    read_only: true
+    tmpfs:
+      - /tmp
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  caddy:
+    build:
+      context: deploy
+      dockerfile: caddy.Dockerfile
+    image: cartograph-caddy:latest
+    restart: unless-stopped
+    network_mode: host
+    env_file: deploy/.env
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      app:
+        condition: service_healthy
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  caddy_data:
+  caddy_config:

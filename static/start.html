@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Cartograph</title>
+    <link rel="stylesheet" href="/static/css/base.css">
+    <link rel="stylesheet" href="/static/css/start.css">
+    <script src="/static/actions.js"></script>
+</head>
+<body>
+
+<header>Cartograph - Choose Your Analysis</header>
+
+<div class="container">
+    <div class="card-container">
+        
+        <!-- PMI Tool Card -->
+        <div class="tool-card pmi-card" data-on-click="openTool" data-arg="/static/pmi.html">
+            <div class="info-icon" data-on-click="showToolInfo" data-arg="pmi" title="What is this tool?">i</div>
+            <div class="tool-icon">📊</div>
+            <div class="tool-title">PMI Plot Tool</div>
+            <div class="tool-description">
+                Visualize molecular shape using Principal Moments of Inertia (PMI) analysis
+            </div>
+            <ul class="features-list">
+                <li>Plot molecules on the Rod-Disc-Sphere triangle</li>
+                <li>Track multiple synthesis cycles</li>
+                <li>Top 5% and 10% spherical regions</li>
+                <li>R-group enumeration with fragment libraries</li>
+                <li>Draw structures with Ketcher integration</li>
+                <li>Export plots as SVG or PNG</li>
+            </ul>
+            <button class="tool-button">Open PMI Tool</button>
+        </div>
+
+        <!-- UMAP Tool Card -->
+        <div class="tool-card umap-card" data-on-click="openTool" data-arg="/static/umap.html">
+            <div class="info-icon" data-on-click="showToolInfo" data-arg="umap" title="What is this tool?">i</div>
+            <div class="tool-icon">🗺️</div>
+            <div class="tool-title">UMAP Plot Tool</div>
+            <div class="tool-description">
+                Explore chemical space using UMAP dimensionality reduction
+            </div>
+            <ul class="features-list">
+                <li>2D projection of molecular fingerprints</li>
+                <li>Compare cycles to reference datasets</li>
+                <li>Identify chemical space coverage</li>
+                <li>Track multiple synthesis cycles</li>
+                <li>Draw structures with Ketcher integration</li>
+                <li>Export plots as SVG or PNG</li>
+            </ul>
+            <button class="tool-button">Open UMAP Tool</button>
+        </div>
+
+        <!-- Properties Tool Card -->
+        <div class="tool-card props-card" data-on-click="openTool" data-arg="/static/properties.html">
+            <div class="info-icon" data-on-click="showToolInfo" data-arg="properties" title="What is this tool?">i</div>
+            <div class="tool-icon">🧪</div>
+            <div class="tool-title">Physicochemical Properties Plot Tool</div>
+            <div class="tool-description">
+                Explore physicochemical properties across synthesis cycles
+            </div>
+            <ul class="features-list">
+                <li>MW, cLogP, QED, TPSA, Fsp3 and more</li>
+                <li>Histogram, box plot and violin plot views</li>
+                <li>Compare cycles to reference datasets</li>
+                <li>Overlay or side-by-side comparison</li>
+                <li>R-group enumeration with fragment libraries</li>
+                <li>Export plots as SVG or PNG</li>
+            </ul>
+            <button class="tool-button">Open Properties Tool</button>
+        </div>
+
+    </div>
+</div>
+
+<footer>
+    <p class="data-note">Structures you enter are sent to this server to be calculated and are not stored.
+        <button class="footer-link" data-on-click="showToolInfo" data-arg="about">About, data use &amp; citation</button></p>
+    <p>Cartograph v1.0.0: shape, chemical-space and property analysis for combinatorial and DNA-encoded libraries</p>
+</footer>
+
+<!-- Info Modal -->
+<div class="modal-overlay" id="infoModalOverlay" data-on-click="closeInfoOnBackdrop">
+    <div class="modal-box">
+        <button class="modal-close" data-on-click="closeInfo">&times;</button>
+        <div class="modal-title" id="infoModalTitle"></div>
+        <div class="modal-subtitle" id="infoModalSubtitle"></div>
+        <div id="infoModalBody"></div>
+    </div>
+</div>
+
+<script src="/static/js/pages/start.js"></script>
+
+</body>
+</html>

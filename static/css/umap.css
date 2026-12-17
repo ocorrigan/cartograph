@@ -1,0 +1,112 @@
+    /* Page colours, used by the "Page colours" rules in tool-common.css
+       and by .umap-busy-spinner, .tanimoto-strip-title, .tanimoto-strip-msg
+       and .mol-warn below.
+       --warn is the orange of a molecule that could not be embedded. */
+    :root {
+        --accent: #27ae60;
+        --bb-mode-accent: #27ae60;
+        --bb-mode-hover-bg: #E8F8F5;
+        --warn: #e67e22;
+    }
+
+    .plot-panel {
+        flex: 1;
+        background: white;
+        border-radius: 8px;
+        box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+        overflow: auto;
+        display: flex;
+        flex-direction: column;
+    }
+
+    #umap-plot { width: 100%; flex: 0 0 auto; }
+
+    .mol-warn { color: var(--warn); margin-left: 4px; flex-shrink: 0; cursor: help; }
+
+    /* Page markup: fixed styles for elements in umap.html, which those
+       elements once carried as style="" attributes. */
+    .cycle-only-toggle {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 12px;
+        margin-top: 6px;
+        cursor: pointer;
+    }
+
+    .umap-busy-spinner {
+        width: 16px;
+        height: 16px;
+        border: 3px solid #e0e0e0;
+        border-top-color: var(--accent);
+        border-radius: 50%;
+        animation: spin 0.8s linear infinite;
+        flex-shrink: 0;
+    }
+
+    .umap-busy-label {
+        font-size: 11px;
+        color: #666;
+    }
+
+    .tanimoto-strip-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0 12px 4px 12px;
+    }
+
+    .tanimoto-strip-title {
+        font-size: 12px;
+        font-weight: bold;
+        color: var(--accent);
+    }
+
+    /* Why a strip click selected nothing (the strip is out of date). */
+    .tanimoto-strip-msg {
+        font-size: 11px;
+        color: var(--warn);
+        margin: 0;
+        padding: 0 12px 4px 12px;
+    }
+
+    .tanimoto-refresh-btn {
+        width: auto;
+        padding: 4px 10px;
+        margin: 0 4px 0 0;
+    }
+
+    .tanimoto-close-btn {
+        width: auto;
+        padding: 4px 10px;
+        margin: 0;
+    }
+
+    /* The click panel's "Set as Tanimoto anchor" button (umap's
+       extraButtons hook for plot-click.js). */
+    .anchor-btn { background: #16a085; color: white; margin-bottom: 4px; }
+
+    /* The stale banner's "Recalculate UMAP" link: a real button (it runs
+       the same calculateJointUMAP action as #recalculate-btn) drawn as the
+       banner's underlined text. */
+    .stale-banner-link {
+        background: none;
+        border: none;
+        padding: 0;
+        margin: 0;
+        color: inherit;
+        font: inherit;
+        font-weight: inherit;
+        letter-spacing: inherit;
+        text-decoration: underline;
+        cursor: pointer;
+    }
+
+    .stale-banner-link:focus-visible {
+        outline: 2px solid currentColor;
+        outline-offset: 2px;
+    }
+
+    .stale-banner-link:disabled {
+        cursor: default;
+    }

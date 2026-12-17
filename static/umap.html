@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Cartograph - UMAP Plot</title>
+    <!-- Plotly is vendored locally (plotly.js v2.35.2, unmodified), so this
+         page needs no internet access and runs fully offline. Serving it from
+         this origin also lets the CSP refuse script from any other host. -->
+    <script src="/static/vendor/plotly-2.35.2.min.js"></script>
+    <!-- Shared modules. Order is dependency order: later files use earlier ones. -->
+    <script src="/static/safe-dom.js"></script>
+    <script src="/static/actions.js"></script>
+    <script src="/static/ui-utils.js"></script>
+    <script src="/static/action-info.js"></script>
+    <script src="/static/param-labels.js"></script>
+    <script src="/static/csv-values.js"></script>
+    <script src="/static/api.js"></script>
+    <script src="/static/app-config.js"></script>
+    <script src="/static/fg-filters.js"></script>
+    <script src="/static/ketcher.js"></script>
+    <script src="/static/datasets.js"></script>
+    <script src="/static/cycles.js"></script>
+    <script src="/static/plot-click.js"></script>
+    <script src="/static/plot-export.js"></script>
+    <script src="/static/enumeration.js"></script>
+    <script src="/static/structure-gallery.js"></script>
+    <link rel="stylesheet" href="/static/css/action-info.css">
+    <link rel="stylesheet" href="/static/css/collapsible-card.css">
+    <link rel="stylesheet" href="/static/css/fg-filters.css">
+    <link rel="stylesheet" href="/static/css/base.css">
+    <link rel="stylesheet" href="/static/css/tool-common.css">
+    <link rel="stylesheet" href="/static/css/plot-common.css">
+    <link rel="stylesheet" href="/static/css/structure-gallery.css">
+    <link rel="stylesheet" href="/static/css/umap.css">
+</head>
+<body>
+
+<header>
+    <span>Cartograph - UMAP Plot</span>
+    <a href="/static/start.html" class="nav-btn">← Back to Start</a>
+</header>
+
+<div class="container">
+    <div class="left-panel">
+
+        <!-- Click action panel -->
+        <div class="card" id="click-action-panel" style="display:none;">
+            <h3>Selected Point</h3>
+            <img id="mol-structure-canvas" style="visibility:hidden; border:1px solid #eee; border-radius:6px; margin-bottom:8px; background:white; width:220px; height:165px;" />
+            <div id="click-extra-info" class="click-extra-info"></div>
+            <div id="click-action-buttons"></div>
+            <button class="btn btn-primary stacked-btn"
+                    data-on-click="clearClickAnnotation">
+                ✕ Clear Selection
+            </button>
+        </div>
+
+        <!-- Background dataset selector -->
+        <div class="card">
+            <h3>Background Dataset</h3>
+            <div class="form-row">
+                <label>Dataset</label>
+                <select id="dataset-select" data-on-change="switchDataset"></select>
+            </div>
+            <div class="form-row">
+                <label>Name</label>
+                <input type="text" id="dataset-name"
+                       value="Approved Drugs" data-on-change="updatePlot">
+            </div>
+            <div class="form-row">
+                <label>Show</label>
+                <input type="checkbox" id="show-bca" checked data-on-change="updatePlot">
+            </div>
+            <div class="form-row">
+                <label>Colour</label>
+                <input type="color" id="bca-colour" value="#5c5b5b" data-on-change="updatePlotDebounced">
+            </div>
+            <div class="form-row">
+                <label>Size</label>
+                <input type="range" id="bca-size" min="2" max="20"
+                       value="10" data-on-input="rangeThenUpdatePlot">
+                <span class="range-val" id="bca-size-val">10</span>
+            </div>
+            <div class="form-row">
+                <label>Opacity</label>
+                <input type="range" id="bca-alpha" min="0.1" max="1"
+                       step="0.05" value="0.5"
+                       data-on-input="rangeThenUpdatePlot">
+                <span class="range-val" id="bca-alpha-val">0.5</span>
+            </div>
+        </div>
+
+        <!-- Cycle manager -->
+        <div class="card">
+            <h3>Cycles</h3>
+
+            <!-- Cycle selector tabs -->
+            <div class="cycle-tab-row">
+                <button class="btn btn-primary" style="margin:0;padding:5px;font-size:11px;flex:1;"
+                        data-on-click="selectCycle" data-arg="1" id="tab-1">Cycle 1</button>
+                <button class="btn btn-primary" style="margin:0;padding:5px;font-size:11px;flex:1;opacity:0.5;"
+                        data-on-click="selectCycle" data-arg="2" id="tab-2">Cycle 2</button>
+                <button class="btn btn-primary" style="margin:0;padding:5px;font-size:11px;flex:1;opacity:0.5;"
+                        data-on-click="selectCycle" data-arg="3" id="tab-3">Cycle 3</button>
+                <button class="btn btn-primary" style="margin:0;padding:5px;font-size:11px;flex:1;opacity:0.5;"
+                        data-on-click="selectCycle" data-arg="4" id="tab-4">Cycle 4</button>
+            </div>
+
+            <!-- Cycle settings -->
+            <div id="cycle-settings">
+                <div class="form-row">
+                    <label>Name</label>
+                    <input type="text" id="cycle-name"
+                           value="Cycle 1" data-on-change="updateCycleName">
+                </div>
+                <div class="form-row">
+                    <label>Show</label>
+                    <input type="checkbox" id="show-cycle" checked data-on-change="updatePlot">
+                </div>
+                <div class="form-row">
+                    <label>Colour</label>
+                    <input type="color" id="cycle-colour" value="#4A90D9" data-on-change="updatePlotDebounced">
+                </div>
+                <div class="form-row">
+                    <label>Size</label>
+                    <input type="range" id="cycle-size" min="2" max="20"
+                           value="10" data-on-input="rangeThenUpdatePlot">
+                    <span class="range-val" id="cycle-size-val">10</span>
+                </div>
+                <div class="form-row">
+                    <label>Opacity</label>
+                    <input type="range" id="cycle-alpha" min="0.1" max="1"
+                           step="0.05" value="0.8"
+                           data-on-input="rangeThenUpdatePlot">
+                    <span class="range-val" id="cycle-alpha-val">0.8</span>
+                </div>
+
+                <hr class="sep">
+                <p class="subsection">Add Molecules</p>
+
+                <button class="btn btn-primary" data-on-click="openKetcher" data-info="draw-structure">
+                    ✏️ Add Single Molecule
+                </button>
+                <div class="add-smiles-row" data-info="add-smiles">
+                    <input type="text" id="manual-smiles-input" placeholder="Paste SMILES…"
+                           class="smiles-entry-input"
+                           data-on-keydown="addManualSmilesOnEnter">
+                    <button class="btn btn-primary add-smiles-btn"
+                            data-on-click="addManualSmiles" title="Add SMILES">+</button>
+                </div>
+                <button class="btn btn-info" data-on-click="loadCycleCSV" data-info="load-csv">
+                    📂 Load CSV File
+                </button>
+                <input type="file" id="csv-file-input" accept=".csv"
+                       class="hidden-file-input" data-on-change="handleCSVLoad">
+                <button class="btn btn-warning" data-on-click="openEnumeration" data-info="enumerate">
+                    🔬 Add A Molecule Library
+                </button>
+                <button class="btn btn-info" data-on-click="openStructureGallery" data-info="view-structures">
+                    View Structures
+                </button>
+
+                <hr class="sep">
+                <p class="subsection">Molecules in this cycle (<span id="mol-count">0</span>)</p>
+                <div id="mol-list" class="cycle-mol-list"></div>
+
+                <hr class="sep">
+                <button class="btn btn-success" data-on-click="saveCycle" data-info="save-cycle">
+                    💾 Save Cycle to CSV
+                </button>
+                <button class="btn btn-warning" data-on-click="loadSavedCycle" data-info="load-saved-cycle-umap">
+                    📂 Load Saved Cycle
+                </button>
+                <input type="file" id="saved-cycle-input" accept=".csv"
+                       class="hidden-file-input" data-on-change="handleSavedCycleLoad">
+                <button class="btn btn-danger" data-on-click="clearCycle" data-info="clear-cycle">
+                    🗑 Clear This Cycle
+                </button>
+
+                <hr class="sep">
+                <button class="btn btn-warning" id="recalculate-btn"
+                        data-on-click="calculateJointUMAP" data-info="recalculate-umap">
+                    🔄 Recalculate UMAP
+                </button>
+                <label class="cycle-only-toggle">
+                    <input type="checkbox" id="cycle-only-umap" data-on-change="markUMAPStale">
+                    Cycle only (no background)
+                </label>
+                <p id="umap-stale-msg"
+                   style="font-size:11px;color:#e67e22;margin-top:4px;display:none;">
+                    ⚠️ Coordinates are stale: recalculate to update plot
+                </p>
+                <div id="umap-progress-wrap" style="display:none;margin-top:8px;">
+                    <div class="control-row">
+                        <div id="umap-spinner" class="umap-busy-spinner">
+                        </div>
+                        <span id="umap-progress-label"
+                              class="umap-busy-label">
+                            Calculating UMAP...
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Layout: which UMAP neighbourhood size the plot uses -->
+        <details class="card" data-info="umap-layout" id="layout-card">
+            <summary>Layout <span class="card-summary-value" id="layout-summary"></span></summary>
+            <div id="layout-modes" class="param-mode-row"></div>
+            <div id="layout-note"></div>
+        </details>
+
+        <!-- Font settings -->
+        <details class="card">
+            <summary>Font Settings</summary>
+            <div class="form-row">
+                <label>Font</label>
+                <select id="font-family" data-on-change="updatePlot">
+                    <option value="Arial" selected>Arial</option>
+                    <option value="Times New Roman">Times New Roman</option>
+                    <option value="Courier New">Courier New</option>
+                    <option value="Georgia">Georgia</option>
+                    <option value="Verdana">Verdana</option>
+                </select>
+            </div>
+
+            <hr class="sep">
+            <div class="form-row">
+                <label>Show title</label>
+                <input type="checkbox" id="show-title" checked data-on-change="updatePlot">
+            </div>
+            <div class="form-row">
+                <label>Title text</label>
+                <input type="text" id="title-text" value="UMAP Plot"
+                       data-on-change="updatePlot">
+            </div>
+            <div class="form-row">
+                <label>Title size</label>
+                <input type="number" id="title-size" value="28"
+                       min="8" max="42" data-on-change="updatePlot">
+            </div>
+            <div class="form-row">
+                <label>Title bold</label>
+                <input type="checkbox" id="title-bold" checked data-on-change="updatePlot">
+            </div>
+
+            <hr class="sep">
+            <div class="form-row">
+                <label>Show axis labels</label>
+                <input type="checkbox" id="show-axis-labels" checked data-on-change="updatePlot">
+            </div>
+            <div class="form-row">
+                <label>X axis label</label>
+                <input type="text" id="xlabel-text" value="UMAP 1" data-on-change="updatePlot">
+            </div>
+            <div class="form-row">
+                <label>Y axis label</label>
+                <input type="text" id="ylabel-text" value="UMAP 2" data-on-change="updatePlot">
+            </div>
+            <div class="form-row">
+                <label>Axis size</label>
+                <input type="number" id="axis-size" value="20"
+                       min="8" max="42" data-on-change="updatePlot">
+            </div>
+            <div class="form-row">
+                <label>Axis bold</label>
+                <input type="checkbox" id="axis-bold" checked data-on-change="updatePlot">
+            </div>
+
+            <hr class="sep">
+            <div class="form-row">
+                <label>Show legend</label>
+                <input type="checkbox" id="show-legend" checked data-on-change="updatePlot">
+            </div>
+            <div class="form-row">
+                <label>Legend size</label>
+                <input type="number" id="legend-size" value="18"
+                       min="8" max="42" data-on-change="updatePlot">
+            </div>
+            <div class="form-row">
+                <label>Legend position</label>
+                <select id="legend-position" data-on-change="updatePlot">
+                    <option value="outside" selected>Outside, right</option>
+                    <option value="inside-right">Inside, top right</option>
+                    <option value="inside-left">Inside, top left</option>
+                    <option value="below">Below the plot</option>
+                </select>
+            </div>
+            <div class="form-row">
+                <label>Show cycle size (n)</label>
+                <input type="checkbox" id="show-cycle-n" checked data-on-change="updatePlot">
+            </div>
+
+            <hr class="sep">
+            <div class="form-row">
+                <label>Show axis numbers</label>
+                <input type="checkbox" id="show-ticks" checked data-on-change="updatePlot">
+            </div>
+            <div class="form-row">
+                <label>Axis number size</label>
+                <input type="number" id="tick-size" value="12"
+                       min="6" max="42" data-on-change="updatePlot">
+            </div>
+            <div class="form-row">
+                <label>Show gridlines</label>
+                <input type="checkbox" id="show-gridlines" data-on-change="updatePlot">
+            </div>
+
+            <hr class="sep">
+            <div class="form-row">
+                <label>Show axis lines</label>
+                <input type="checkbox" id="show-axis-lines" data-on-change="updatePlot">
+            </div>
+            <div class="form-row">
+                <label>Axis line style</label>
+                <select id="axis-line-style" data-on-change="updatePlot">
+                    <option value="corner" selected>Meet at bottom left</option>
+                    <option value="zero">Cross at (0, 0)</option>
+                    <option value="bracket">Bracketed (offset)</option>
+                </select>
+            </div>
+            <div class="form-row">
+                <label>Axis line width</label>
+                <input type="range" id="axis-line-width" min="0.5" max="5"
+                       step="0.5" value="2"
+                       data-on-input="rangeThenUpdatePlot">
+                <span class="range-val" id="axis-line-width-val">2</span>
+            </div>
+
+            <hr class="sep">
+            <div class="form-row">
+                <label>Plot background</label>
+                <input type="color" id="plot-bg" value="#ffffff" data-on-change="updatePlotDebounced">
+            </div>
+            <div class="form-row">
+                <label>Page background</label>
+                <input type="color" id="paper-bg" value="#ffffff" data-on-change="updatePlotDebounced">
+            </div>
+
+            <button class="btn btn-primary apply-settings-btn"
+                    data-on-click="updatePlot" data-info="apply-settings">Apply Settings</button>
+        </details>
+
+        <!-- Plot size and positions -->
+        <details class="card">
+            <summary>Plot Size</summary>
+            <div class="form-row">
+                <label>Width</label>
+                <input type="range" id="plot-width" min="300" max="1600"
+                       value="1100" step="10"
+                       data-on-input="rangeThenUpdatePlot">
+                <span class="range-val" id="plot-width-val">1100</span>
+            </div>
+            <div class="form-row">
+                <label>Height</label>
+                <input type="range" id="plot-height" min="300" max="1200"
+                       value="750" step="10"
+                       data-on-input="rangeThenUpdatePlot">
+                <span class="range-val" id="plot-height-val">750</span>
+            </div>
+
+            <hr class="sep">
+            <p class="subsection">Title Position</p>
+            <div class="form-row">
+                <label>Title X</label>
+                <input type="range" id="title-x" min="0" max="1"
+                       step="0.01" value="0.5"
+                       data-on-input="rangeThenUpdatePlot">
+                <span class="range-val" id="title-x-val">0.5</span>
+            </div>
+            <div class="form-row">
+                <label>Title Y</label>
+                <input type="range" id="title-y" min="0.8" max="1.0"
+                       step="0.01" value="0.97"
+                       data-on-input="rangeThenUpdatePlot">
+                <span class="range-val" id="title-y-val">0.97</span>
+            </div>
+
+            <hr class="sep">
+            <p class="subsection">Axis Label Positions</p>
+            <div class="form-row">
+                <label>X label X</label>
+                <input type="range" id="xlabel-x" min="0" max="1"
+                       step="0.01" value="0.5"
+                       data-on-input="rangeThenUpdatePlot">
+                <span class="range-val" id="xlabel-x-val">0.5</span>
+            </div>
+            <div class="form-row">
+                <label>X label Y</label>
+                <input type="range" id="xlabel-y" min="-0.4" max="0"
+                       step="0.01" value="-0.09"
+                       data-on-input="rangeThenUpdatePlot">
+                <span class="range-val" id="xlabel-y-val">-0.09</span>
+            </div>
+            <div class="form-row">
+                <label>Y label X</label>
+                <input type="range" id="ylabel-x" min="-0.4" max="0"
+                       step="0.01" value="-0.04"
+                       data-on-input="rangeThenUpdatePlot">
+                <span class="range-val" id="ylabel-x-val">-0.04</span>
+            </div>
+            <div class="form-row">
+                <label>Y label Y</label>
+                <input type="range" id="ylabel-y" min="0" max="1"
+                       step="0.01" value="0.5"
+                       data-on-input="rangeThenUpdatePlot">
+                <span class="range-val" id="ylabel-y-val">0.5</span>
+            </div>
+        </details>
+
+        <!-- Export -->
+        <div class="card">
+            <h3>Export</h3>
+            <button class="btn btn-success" data-on-click="saveSVG" data-info="export-svg">
+                💾 Save Plot as SVG
+            </button>
+            <button class="btn btn-success" data-on-click="savePNG" data-info="export-png">
+                💾 Save Plot as PNG
+            </button>
+            <button class="btn btn-success" data-on-click="savePDF" data-info="export-pdf">
+                💾 Save Plot as PDF
+            </button>
+        </div>
+
+    </div>
+
+    <!-- Plot panel -->
+    <div class="plot-panel">
+        <div id="stale-banner" style="
+            display: none;
+            background: #e67e22;
+            color: white;
+            font-size: 13px;
+            font-weight: bold;
+            text-align: center;
+            padding: 10px 16px;
+            letter-spacing: 0.3px;">
+            ⚠️ Molecules have been added or changed: click <button type="button" class="stale-banner-link" data-on-click="calculateJointUMAP">Recalculate UMAP</button> to update the plot
+        </div>
+        <div id="umap-plot"></div>
+        <div id="tanimoto-strip-wrap" style="display:none; border-top:1px solid #eee; padding:8px 0 4px 0;">
+            <div class="tanimoto-strip-header">
+                <span class="tanimoto-strip-title">Tanimoto similarity to anchor</span>
+                <span>
+                    <button class="btn btn-info tanimoto-refresh-btn" data-on-click="updateTanimotoStrip">🔄 Refresh</button>
+                    <button class="btn btn-danger tanimoto-close-btn" data-on-click="clearAnchor">✕ Close strip</button>
+                </span>
+            </div>
+            <p id="tanimoto-strip-msg" class="tanimoto-strip-msg" hidden></p>
+            <div id="tanimoto-strip"></div>
+        </div>
+    </div>
+</div>
+
+<!-- Ketcher modal -->
+<div id="ketcher-modal">
+    <div class="ketcher-container">
+        <div class="ketcher-header">
+            <h3 class="ketcher-modal-title">Draw Structure</h3>
+            <button class="btn btn-danger modal-close-btn"
+                    data-on-click="closeKetcher">Close</button>
+        </div>
+        <iframe id="ketcher-frame"
+                src="/static/ketcher/index.html">
+        </iframe>
+        <div class="ketcher-footer">
+            <button class="btn btn-success row-fill"
+                    data-on-click="useKetcherStructure">
+                Use This Structure
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Enumeration modal -->
+<div id="enum-modal">
+    <div class="enum-container">
+        <div class="enum-header">
+            <h3 class="tool-modal-title">
+                🔬 R Group Enumeration
+            </h3>
+            <button class="btn btn-danger modal-close-btn"
+                    data-on-click="closeEnumeration">Close</button>
+        </div>
+
+        <!-- Step 1 - Draw scaffold -->
+        <div class="enum-step">
+            <p class="enum-step-title">
+                Step 1: Draw scaffold with R groups in Ketcher
+            </p>
+            <p class="enum-step-hint">
+                In Ketcher use the R-group tool to mark variable positions as R1, R2, R3.
+                Then click the button below to extract the scaffold.
+            </p>
+            <button class="btn btn-primary scaffold-extract-btn"
+                    data-on-click="extractScaffold">
+                ✏️ Draw Scaffold in Ketcher
+            </button>
+            <div id="scaffold-display" class="scaffold-box">
+                No scaffold drawn yet
+            </div>
+        </div>
+
+        <!-- Step 2 - R group settings -->
+        <div class="enum-step">
+            <p class="enum-step-title">
+                Step 2: Select fragment libraries for each R group
+            </p>
+
+            <!-- R1 -->
+            <div class="r-group-section">
+                <div class="r-group-header">
+                    <input type="checkbox" id="use-r1" checked data-on-change="updateProductCount">
+                    <label>R1</label>
+                    <select id="r1-source" data-on-change="loadLibrariesForRGroup" data-arg="1">
+                        <option value="small">Small FG (~150)</option>
+                        <option value="big">Large FG (1000s)</option>
+                        <option value="building_blocks" selected>Building Blocks</option>
+                    </select>
+                    <span class="r-group-count" id="r1-count"></span>
+                </div>
+                <div class="r-group-content" id="r1-content">
+                    <div class="loading-text">Select a source above</div>
+                </div>
+            </div>
+
+            <!-- R2 -->
+            <div class="r-group-section">
+                <div class="r-group-header">
+                    <input type="checkbox" id="use-r2" data-on-change="updateProductCount">
+                    <label>R2</label>
+                    <select id="r2-source" data-on-change="loadLibrariesForRGroup" data-arg="2">
+                        <option value="small">Small FG (~150)</option>
+                        <option value="big">Large FG (1000s)</option>
+                        <option value="building_blocks" selected>Building Blocks</option>
+                    </select>
+                    <span class="r-group-count" id="r2-count"></span>
+                </div>
+                <div class="r-group-content" id="r2-content">
+                    <div class="loading-text">Select a source above</div>
+                </div>
+            </div>
+
+            <!-- R3 -->
+            <div class="r-group-section">
+                <div class="r-group-header">
+                    <input type="checkbox" id="use-r3" data-on-change="updateProductCount">
+                    <label>R3</label>
+                    <select id="r3-source" data-on-change="loadLibrariesForRGroup" data-arg="3">
+                        <option value="small">Small FG (~150)</option>
+                        <option value="big">Large FG (1000s)</option>
+                        <option value="building_blocks" selected>Building Blocks</option>
+                    </select>
+                    <span class="r-group-count" id="r3-count"></span>
+                </div>
+                <div class="r-group-content" id="r3-content">
+                    <div class="loading-text">Select a source above</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 3 - Number of products -->
+        <div class="enum-step">
+            <p class="enum-step-title">
+                Step 3: Number of products
+            </p>
+            <div class="control-row">
+                <input type="range" id="num-products"
+                       min="5" max="500" value="500" step="5"
+                       data-on-input="updateProductCount"
+                       class="row-fill">
+                <span id="num-products-val"
+                      class="slider-value">500</span>
+            </div>
+            <div id="enum-combo-count"
+                 class="combo-count-note">
+            </div>
+            <div id="enum-sampling" class="enum-sampling">
+                <p class="subsection">Sampling</p>
+                <div id="enum-sampling-modes" class="param-mode-row">
+                    <span id="enum-sampling-random" class="lib-tag selected"
+                          role="button" aria-pressed="true"
+                          title="A fresh random sample of building blocks on every run (default)"
+                          data-on-click="selectRandomSampling">Random</span>
+                    <span id="enum-sampling-seeded" class="lib-tag"
+                          role="button" aria-pressed="false"
+                          title="A repeatable sample: the same seed draws the same building blocks"
+                          data-on-click="selectSeededSampling">Seeded</span>
+                </div>
+                <div id="enum-seed-wrap" hidden>
+                    <div class="control-row enum-seed-row">
+                        <label for="enum-seed">Seed</label>
+                        <input type="number" id="enum-seed" class="enum-seed-input"
+                               min="0" max="4294967295" step="1" value="42"
+                               inputmode="numeric" aria-invalid="false"
+                               data-on-input="validateEnumSeed">
+                    </div>
+                    <p class="enum-step-hint enum-seed-note">
+                        Same seed + same R-group libraries → the same building blocks at each R position, so different scaffolds can be compared directly.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Enumerate button -->
+        <button class="btn btn-success enum-run-btn"
+                data-on-click="runEnumeration">
+            🔬 Enumerate &amp; Plot
+        </button>
+
+        <!-- Status -->
+        <div id="enum-status"
+             class="enum-status-text">
+        </div>
+        <button id="enum-close-btn" class="btn btn-danger"
+                style="display:none;"
+                data-on-click="closeEnumeration">
+            ✕ Close
+        </button>
+        <div id="enum-progress-wrap" style="display:none; margin-top:8px;">
+            <div class="enum-progress-track">
+                <div id="enum-progress-bar"
+                    style="height:100%; width:0%; background:#2980b9;
+                            border-radius:6px; transition:width 0.3s ease;">
+                </div>
+            </div>
+            <div id="enum-progress-label"
+                class="enum-caption">
+            </div>
+            <button id="enum-cancel-btn" class="btn btn-danger stacked-btn"
+                    data-on-click="cancelEnumeration">
+                ✕ Cancel Enumeration
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Confirmation modal -->
+<div id="confirm-modal">
+    <div class="confirm-container">
+        <h3 id="confirm-title">Confirm</h3>
+        <p id="confirm-message">Are you sure?</p>
+        <div class="confirm-buttons">
+            <button class="btn btn-danger" data-on-click="confirmYes">Yes</button>
+            <button class="btn btn-primary" data-on-click="confirmNo">Cancel</button>
+        </div>
+    </div>
+</div>
+
+<div id="structure-gallery-modal">
+    <div class="gallery-container">
+        <div class="enum-header">
+            <h3 class="tool-modal-title">
+                Structures by cycle
+            </h3>
+            <button class="btn btn-danger modal-close-btn"
+                    data-on-click="closeStructureGallery">Close</button>
+        </div>
+        <div id="structure-gallery-body"></div>
+    </div>
+</div>
+
+<script src="/static/js/pages/umap.js"></script>
+
+</body>
+</html>

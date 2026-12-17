@@ -1,0 +1,55 @@
+{
+  "dropped": {},
+  "error": null,
+  "force_fields": {},
+  "fp_bits": 2048,
+  "fp_radius": 2,
+  "generated_utc": "2026-09-23T09:33:35.939103Z",
+  "generator": "precompute_datasets.py",
+  "input_file": "chembl_natural_products_1500.csv",
+  "input_rows": 1500,
+  "input_sha256": "bd473f9dfb0a16e8f40466271dbaad80257e7683a4acfb09f3edf1cf865f631a",
+  "limit": null,
+  "numpy_version": "2.2.6",
+  "outputs": {
+    "chembl_natural_products_1000_pmi.csv": "769c38d58607866244a0d88e1e562ffc59530bff07b902b3084415214688a70b",
+    "chembl_natural_products_1000_props.csv": "33cd18a8b3c1b3915969307825887dee7a45504fa2b4f1411e33054560e6abef",
+    "chembl_natural_products_1000_umap.csv": "5fa266cdd5d2fe23e4d1715c5f12df318156345ef6c1c1258a47c769c5ac8cf4",
+    "chembl_natural_products_1000_umap_n30.csv": "23e3ea1f22bbedfd6f3e76fc831313a93e6edfb8a6f9ebc7d1632f11b8f15c00",
+    "chembl_natural_products_1000_umap_n5.csv": "665f7ffc17ca805b9f649b5edb5457a341edf4f669f5b6bef9e525e897f109d3"
+  },
+  "parts_skipped": [],
+  "parts_written": [
+    "umap_n5",
+    "umap_n30"
+  ],
+  "pmi_num_confs": 30,
+  "pmi_seed": 42,
+  "pmi_statuses": {},
+  "python_version": "3.10.20",
+  "rdkit_version": "2025.09.6",
+  "rows": 1500,
+  "selected_rows": 1000,
+  "standardisation_policy_fingerprint": "d2715499389f251b",
+  "standardisation_policy_version": 1,
+  "suffix": "",
+  "target_rows": 1000,
+  "umap_learn_version": "0.5.12",
+  "umap_params_by_n": {
+    "30": {
+      "metric": "jaccard",
+      "min_dist": 0.1,
+      "n_components": 2,
+      "n_neighbors": 30,
+      "random_state": 42
+    },
+    "5": {
+      "metric": "jaccard",
+      "min_dist": 0.1,
+      "n_components": 2,
+      "n_neighbors": 5,
+      "random_state": 42
+    }
+  },
+  "umap_params_used": null
+}

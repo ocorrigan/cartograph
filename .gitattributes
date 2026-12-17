@@ -1,0 +1,39 @@
+# Line endings, set per type so they no longer depend on each contributor's
+# core.autocrlf. The repository already stores every text file with LF; these
+# rules fix what a checkout writes to disk.
+
+# Anything git detects as text is normalised; the rules below fix the
+# line ending a checkout writes for each type.
+* text=auto
+
+# Source, data and docs: LF everywhere.
+*.py    text eol=lf
+*.js    text eol=lf
+*.mjs   text eol=lf
+*.json  text eol=lf
+*.yml   text eol=lf
+*.md    text eol=lf
+*.csv   text eol=lf
+*.css   text eol=lf
+*.txt   text eol=lf
+*.cff   text eol=lf
+.gitignore     text eol=lf
+.gitattributes text eol=lf
+.dockerignore  text eol=lf
+
+# The app's HTML pages are CRLF on disk today; keep them that way.
+*.html  text eol=crlf
+
+# Shell scripts run on the Linux host (run-web.sh): LF everywhere.
+*.sh    text eol=lf
+
+# Images and archives.
+*.png   binary
+*.ico   binary
+*.gz    binary
+
+# Vendored third-party code: stored and checked out byte-for-byte, never
+# converted. These come last so they override the *.js / *.html rules above.
+static/ketcher/**              binary
+static/smiles-drawer.min.js    binary
+static/vendor/**               binary

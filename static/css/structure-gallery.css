@@ -1,0 +1,110 @@
+/*
+ * structure-gallery.css: the View Structures modal built by
+ * structure-gallery.js. Moved unchanged from pmi.css when the gallery became
+ * shared. .gallery-cycle-header takes the page's --accent.
+ * Loaded by every page with the gallery, after plot-common.css and before
+ * the page's own stylesheet: the place these rules held in pmi.css, so they
+ * keep their precedence over base.css, tool-common.css and plot-common.css
+ * (.gallery-show-all is also a .btn).
+ */
+
+#structure-gallery-modal {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.5);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+}
+.gallery-container {
+    background: white;
+    border-radius: 8px;
+    padding: 20px;
+    width: 900px;
+    max-width: 95vw;
+    max-height: 90vh;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+.gallery-cycle-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: bold;
+    color: var(--accent);
+    margin-top: 8px;
+}
+/* One collapsible panel per cycle. The header is the panel's
+   <summary>; its flex display drops the browser's disclosure marker,
+   so the arrow is drawn here. */
+.gallery-cycle-panel {
+    border: 1px solid #e0e0e0;
+    border-radius: 6px;
+    padding: 8px 10px 10px;
+}
+.gallery-cycle-panel > .gallery-cycle-header {
+    margin-top: 0;
+    cursor: pointer;
+    list-style: none;
+}
+.gallery-cycle-panel > .gallery-cycle-header::-webkit-details-marker {
+    display: none;
+}
+.gallery-cycle-panel > .gallery-cycle-header::before {
+    content: "B8";
+    color: #888;
+}
+.gallery-cycle-panel[open] > .gallery-cycle-header::before {
+    content: "BE";
+}
+.gallery-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 8px 0;
+    font-size: 12px;
+    color: #555;
+}
+.gallery-sort {
+    font-size: 12px;
+    padding: 2px 4px;
+    margin-left: 4px;
+}
+.gallery-show-all {
+    align-self: center;
+    font-size: 12px;
+}
+.gallery-swatch {
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    border: 1px solid #ccc;
+}
+.gallery-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+.gallery-card {
+    border: 1px solid #e0e0e0;
+    border-radius: 6px;
+    padding: 6px;
+    width: 180px;
+    text-align: center;
+    background: #fff;
+}
+.gallery-card img {
+    width: 100%;
+    height: 130px;
+    object-fit: contain;
+}
+.gallery-card .npr {
+    font-size: 11px;
+    color: #555;
+    margin-top: 4px;
+    font-family: monospace;
+}

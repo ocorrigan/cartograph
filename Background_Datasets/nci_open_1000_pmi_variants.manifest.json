@@ -1,0 +1,73 @@
+{
+  "base_file": "nci_open_1000_pmi.csv",
+  "base_method": "c30_lowest",
+  "base_sha256": "e8ad6c51a6f4b140c0e6a3115964318db787ee59a0706fdd17db96e0319045b5",
+  "force_fields_by_num_confs": {
+    "10": {
+      "MMFF94": 999,
+      "UFF": 1
+    },
+    "30": {
+      "MMFF94": 999,
+      "UFF": 1
+    }
+  },
+  "generated_utc": "2026-10-27T11:40:22.614789Z",
+  "generator": "precompute_datasets.py",
+  "input_file": "nci_open_1500.csv",
+  "input_sha256": "2e753dcd89bda1e8053b03a5edc23f60ecfb9d546696734e255ab773f239fece",
+  "limit": null,
+  "mode": "pmi-variants",
+  "numpy_version": "2.2.6",
+  "outputs": {
+    "nci_open_1000_pmi_c10_lowest.csv": "bcedcf7c04c3e803d07ccf8ddae44636208e4e3be73669d23a3e15c3c0afabdf",
+    "nci_open_1000_pmi_c10_mean.csv": "039c5889e632c50e310a6788c661b0f6b1718de71c69225e041de5a71431e060",
+    "nci_open_1000_pmi_c30_mean.csv": "250411a03b622dcad68e0d6f32f002db3242d0f6882a2ea73083fb88087ecaaa"
+  },
+  "pmi_minimise_max_iters": 500,
+  "pmi_seed": 42,
+  "pmi_statuses_by_num_confs": {
+    "10": {
+      "ok": 1000
+    },
+    "30": {
+      "ok": 1000
+    }
+  },
+  "python_version": "3.10.20",
+  "rdkit_version": "2025.09.6",
+  "reproducibility_gate": {
+    "aggregate": "lowest",
+    "compared_rows": 1000,
+    "decimals": 4,
+    "first_mismatches": [],
+    "method": "c30_lowest",
+    "mismatched_rows": 0,
+    "num_confs": 30,
+    "passed": true
+  },
+  "rows": 1000,
+  "standardisation_policy_fingerprint": "d2715499389f251b",
+  "standardisation_policy_version": 1,
+  "variants": {
+    "c10_lowest": {
+      "aggregate": "lowest",
+      "failed_rows": 0,
+      "file": "nci_open_1000_pmi_c10_lowest.csv",
+      "num_confs": 10
+    },
+    "c10_mean": {
+      "aggregate": "mean",
+      "failed_rows": 0,
+      "file": "nci_open_1000_pmi_c10_mean.csv",
+      "num_confs": 10
+    },
+    "c30_mean": {
+      "aggregate": "mean",
+      "failed_rows": 0,
+      "file": "nci_open_1000_pmi_c30_mean.csv",
+      "num_confs": 30
+    }
+  },
+  "wall_seconds": 703.2
+}

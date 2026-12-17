@@ -1,0 +1,5 @@
+/* base.css: rules shared by every page, the landing page included.
+   Loaded by start.html, pmi.html, umap.html and properties.html, before the
+   page's own stylesheet. Only the universal reset belongs here. */
+
+* { box-sizing: border-box; margin: 0; padding: 0; }

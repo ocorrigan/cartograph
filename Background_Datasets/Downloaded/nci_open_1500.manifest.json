@@ -1,0 +1,70 @@
+{
+  "counts": {
+    "eligible": 4777,
+    "passed_element_selection": 4944,
+    "passed_min_heavy_atoms": 4788,
+    "passed_mw": 4797,
+    "passed_pmi_guard": 4777,
+    "passed_smiles_length": 4777,
+    "pre_substituted": 0,
+    "rows_read": 5000,
+    "selected": 1500,
+    "standardised_ok": 4944,
+    "unique": 4777
+  },
+  "dry_run": false,
+  "duplicates_removed": 0,
+  "enantiomer_collisions": 0,
+  "generated_utc": "2026-09-08T07:58:47.928529Z",
+  "generator": "build_background_sets.py",
+  "input_file": "nci_open.csv",
+  "input_sha256": "7398d7dbd5985b822c58dbe6b4d2a23c1092a4d12897687bb7f57b46f877af9e",
+  "max_pmi_heavy_atoms": 80,
+  "max_pmi_rot_bonds": 20,
+  "mmff_unparameterisable_selected": 3,
+  "output_file": "nci_open_1500.csv",
+  "output_sha256": "2e753dcd89bda1e8053b03a5edc23f60ecfb9d546696734e255ab773f239fece",
+  "pre_substitutions": [],
+  "pre_substitutions_applied": 0,
+  "python_version": "3.10.20",
+  "rdkit_version": "2025.09.6",
+  "rejections": {
+    "selection": {
+      "element_not_selected": 0,
+      "mw_over_limit": 147,
+      "pmi_guard": 11,
+      "smiles_too_long": 0,
+      "too_small": 9
+    },
+    "standardisation": {
+      "disallowed_element": 54,
+      "dummy_atom": 2,
+      "empty_after_stripping": 0,
+      "invalid_valence": 0,
+      "unparseable": 0
+    }
+  },
+  "requested_n": 1500,
+  "seed": 42,
+  "selection_method": "seeded uniform sample without replacement from the sorted deduplicated eligible pool",
+  "selection_policy": {
+    "DEDUPLICATE_ENANTIOMERS": false,
+    "MAX_MW": 600.0,
+    "MAX_SMILES_LEN": 2000,
+    "MIN_HEAVY_ATOMS": 6,
+    "SELECTION_ELEMENTS": null
+  },
+  "selection_policy_version": 1,
+  "short_of_requested_n": false,
+  "standardisation_policy_fingerprint": "d2715499389f251b",
+  "standardisation_policy_version": 1,
+  "warnings": {
+    "charge_neutralised": 0,
+    "isotopes_stripped": 0,
+    "largest_fragment_selected": 0,
+    "metal_disconnected": 0,
+    "normalised": 19,
+    "salt_stripped": 0,
+    "tautomer_canonicalised": 0
+  }
+}

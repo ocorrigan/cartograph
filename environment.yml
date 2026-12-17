@@ -1,0 +1,32 @@
+name: cartograph
+channels:
+  - conda-forge
+dependencies:
+  - python=3.10.*
+  - pip
+  # RDKit is pinned exactly, on purpose. Conformer generation is only
+  # reproducible within one RDKit build, and the shipped background NPR
+  # values were generated under this one. Do not bump or loosen it without
+  # regenerating the background datasets.
+  - rdkit=2025.09.6
+  - librdkit=2025.09.6
+  - numpy=2.2.*
+  - pandas=2.3.*
+  - pillow=12.1.*
+  - reportlab=4.5.*
+  # Native cairo library. cairosvg (below, via pip) loads it through
+  # cairocffi, and pip cannot provide it.
+  - cairo=1.18.*
+  - pip:
+      # Runtime
+      - fastapi~=0.136.1
+      - uvicorn~=0.52.4
+      - pydantic~=2.13.4
+      - python-multipart~=0.0.29
+      - cairosvg~=2.9.0
+      - umap-learn~=0.5.12
+
+# This file is hand-maintained, not exported. It lists direct dependencies
+# only, pinned to minor version (RDKit excepted, see above); the solver picks
+# the transitive packages for each platform. environment-win64-export.yml
+# holds the exact Windows package set it replaced, as a reference snapshot.

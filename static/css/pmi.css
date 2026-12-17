@@ -1,0 +1,107 @@
+        /* Page colours, used by the "Page colours" rules in tool-common.css
+           and by #pmi-spinner-text and .pmi-spinner-wheel below, and
+           .gallery-cycle-header in structure-gallery.css.
+           Selected building-block mode tags take pmi's accent, as each page's
+           take its own. The hover tint is the accent mixed with about 91% white
+           (8.7% accent), the single mix that best gives properties' #f5eefa
+           from #8e44ad.
+           --shape-accent marks the "Most 3D Products" feature: its button and
+           progress bar are purple on purpose, set apart from the page accent.
+           --spinner-accent is the blue of the PMI calculation spinner. */
+        :root {
+            --accent: #2c3e50;
+            --bb-mode-accent: #2c3e50;
+            --bb-mode-hover-bg: #edeef0;
+            --shape-accent: #8e44ad;
+            --spinner-accent: #2980b9;
+        }
+
+        .plot-panel {
+            flex: 1;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+            overflow: auto;
+        }
+
+        #pmi-plot { width: 100%; height: 100%; }
+
+        /* Bulk PMI progress overlay */
+        #pmi-spinner-overlay {
+            display: none;
+            position: fixed; inset: 0;
+            background: rgba(0,0,0,0.55);
+            z-index: 10000;
+            align-items: center; justify-content: center;
+        }
+        .pmi-spinner-box {
+            background: #fff; padding: 32px 40px; border-radius: 12px;
+            text-align: center; min-width: 280px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+        }
+        .pmi-spinner-wheel {
+            width: 48px; height: 48px; margin: 0 auto 18px;
+            border: 5px solid #e0e0e0; border-top-color: var(--spinner-accent);
+            border-radius: 50%; animation: pmi-spin 0.8s linear infinite;
+        }
+        @keyframes pmi-spin { to { transform: rotate(360deg); } }
+        #pmi-spinner-text { font-size: 15px; color: var(--accent); margin-bottom: 18px; }
+
+        /* Enumeration modal */
+#shape-enum-modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Page markup: fixed styles for elements in pmi.html, which those
+           elements once carried as style="" attributes. */
+        .shape-enum-btn {
+            background: var(--shape-accent);
+            color: white;
+        }
+
+        /* Most 3D Products is a profile feature (/app_config features.most_3d).
+           The button starts hidden and pmi.js removes feature-off only when
+           the server offers it, so a page that cannot read its config never
+           shows a button the server would refuse. */
+        .most-3d-btn.feature-off {
+            display: none;
+        }
+
+        .shape-enum-intro {
+            font-size: 11px;
+            color: #666;
+            margin: -4px 0 4px;
+        }
+
+        .shape-add-action {
+            font-size: 13px;
+            padding: 10px;
+            width: 100%;
+        }
+
+        /* Conformer settings: four method pills on one line were cut off in
+           the sidebar, so the two method rows are a 2 × 2 grid, 10-conformer
+           methods above 30 (PMI_METHODS order). Under the web profile only
+           the 10-conformer pair is offered and it fills one row. Scoped to
+           these two hosts; other .param-mode-row rows stay flex. */
+        #conformer-modes,
+        #background-modes {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+        }
+        #conformer-modes .lib-tag,
+        #background-modes .lib-tag {
+            justify-content: center;
+            text-align: center;
+            white-space: normal;
+            min-width: 0;
+            margin: 0;
+        }
