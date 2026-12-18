@@ -8,8 +8,14 @@ abstract: >-
 type: software
 authors:
   - family-names: Corrigan
-    given-names: Oliver
-    affiliation: Lancaster University
+    given-names: Oliver J.
+    affiliation: "Department of Chemistry and Division of Biomedical and Life Sciences, Lancaster University"
+  - family-names: Allinson
+    given-names: Sarah L.
+    affiliation: "Division of Biomedical and Life Sciences, Lancaster University"
+  - family-names: Docherty
+    given-names: Jamie H.
+    affiliation: "Department of Chemistry, Lancaster University"
 version: 1.0.0
 date-released: 2026-12-18
 license: BSD-3-Clause
