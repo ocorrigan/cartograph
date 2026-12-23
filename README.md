@@ -1,5 +1,8 @@
 # Cartograph
 
+[![Preprint](https://img.shields.io/badge/ChemRxiv-10.26434%2Fchemrxiv.15014540-b31b1b)](https://doi.org/10.26434/chemrxiv.15014540/v1)
+[![Licence: BSD-3-Clause](https://img.shields.io/badge/Licence-BSD--3--Clause-blue)](LICENSE)
+
 **An interactive, no-code web application for the visual assessment of molecular shape, chemical space and physicochemical properties — for combinatorial chemistry and beyond.**
 
 Cartograph is a free, open-source web application, available as a hosted website or to run on your own computer, that brings three established cheminformatic analyses together behind a single browser interface: principal-moments-of-inertia (PMI) shape plotting, UMAP chemical-space mapping, and physicochemical-property profiling. A chemist draws a scaffold in an embedded structure editor, assigns building-block libraries or specific functional groups to its attachment points, and enumerates a virtual library — without writing any code. Every plot and molecule image exports as a publication-ready figure.
@@ -714,9 +717,23 @@ Structures entered on the hosted instance are sent to the server to be calculate
 
 ## Citing Cartograph
 
-If you use Cartograph in your work, please cite:
+If you use Cartograph in your work, please cite the preprint:
 
-> `<citation — to be added on publication>`
+> Corrigan, O. J.; Allinson, S. L.; Docherty, J. H. Cartograph: From Scaffold to
+> Chemical Space. *ChemRxiv* **2026**.
+> DOI: [10.26434/chemrxiv.15014540/v1](https://doi.org/10.26434/chemrxiv.15014540/v1).
+> This content is a preprint and has not been peer-reviewed.
+
+```bibtex
+@article{corrigan2026cartograph,
+  title   = {Cartograph: From Scaffold to Chemical Space},
+  author  = {Corrigan, Oliver J. and Allinson, Sarah L. and Docherty, Jamie H.},
+  journal = {ChemRxiv},
+  year    = {2026},
+  doi     = {10.26434/chemrxiv.15014540/v1},
+  note    = {Preprint},
+}
+```
 
 ## Licence
 

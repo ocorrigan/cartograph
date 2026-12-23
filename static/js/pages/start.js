@@ -95,7 +95,11 @@ const INFO_CONTENT = {
             <a href="https://github.com/ocorrigan/cartograph" target="_blank" rel="noopener">source
             repository</a> for instructions.</p>
             <p><strong>Citing Cartograph.</strong> If you use Cartograph in your work, please cite:
-            Citation details will be added here on publication.</p>
+            Corrigan, O. J.; Allinson, S. L.; Docherty, J. H.
+            <em>Cartograph: From Scaffold to Chemical Space</em>. ChemRxiv <strong>2026</strong>.
+            DOI: <a href="https://doi.org/10.26434/chemrxiv.15014540/v1" target="_blank"
+            rel="noopener">10.26434/chemrxiv.15014540/v1</a>. This content is a preprint and
+            has not been peer-reviewed.</p>
             <p><strong>Source and licence.</strong> Source code on
             <a href="https://github.com/ocorrigan/cartograph" target="_blank" rel="noopener">GitHub</a>,
             released under the BSD 3-Clause licence. Bundled Ketcher and Plotly keep their own

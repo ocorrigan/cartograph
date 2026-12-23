@@ -19,6 +19,10 @@ authors:
 version: 1.0.0
 date-released: 2026-12-18
 license: BSD-3-Clause
+identifiers:
+  - type: doi
+    value: 10.26434/chemrxiv.15014540/v1
+    description: "Preprint describing Cartograph"
 repository-code: "https://github.com/ocorrigan/cartograph"
 url: "https://cartograph-chem.duckdns.org/"
 keywords:
@@ -28,3 +32,19 @@ keywords:
   - chemical space
   - DNA-encoded library
   - RDKit
+
+preferred-citation:
+  type: article
+  title: "Cartograph: From Scaffold to Chemical Space"
+  authors:
+    - family-names: Corrigan
+      given-names: Oliver J.
+    - family-names: Allinson
+      given-names: Sarah L.
+    - family-names: Docherty
+      given-names: Jamie H.
+  journal: "ChemRxiv"
+  year: 2026
+  doi: 10.26434/chemrxiv.15014540/v1
+  url: "https://doi.org/10.26434/chemrxiv.15014540/v1"
+  notes: "Preprint; not peer-reviewed."
